@@ -13,6 +13,20 @@ tags:
 
 # <% moment(tp.date.now("YYYY-MM-DD"),'YYYY-MM-DD').format("dddd, MMMM DD, YYYY") %>
 
+## 🌙 Almanac
+<%* 
+  try {
+    // Scripts folder is at vault root
+    const vaultPath = app.vault.adapter.basePath;
+    const almanac = require(`${vaultPath}/Scripts/almanac.js`);
+    const today = tp.date.now('YYYY-MM-DD');
+    const result = await almanac(today);
+    tR += result;
+  } catch (e) {
+    tR += `*Almanac unavailable: ${e.message}*`;
+  }
+%>
+
 <%*
 const __ro = await tp.system.suggester(["All", "None", "Choose"], ["All", "None", "Choose"], false, "Run optional daily sections?");
 globalThis.__runOptional = __ro || "Choose";

@@ -21,7 +21,9 @@ all_day: false
 ## 🌙 Almanac
 <%* 
   try {
-    const almanac = require(`${tp.config.config_dir}/../Scripts/almanac.js`);
+    // Scripts folder is at vault root
+    const vaultPath = app.vault.adapter.basePath;
+    const almanac = require(`${vaultPath}/Scripts/almanac.js`);
     const today = tp.date.now('YYYY-MM-DD');
     const result = await almanac(today);
     tR += result;

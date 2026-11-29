@@ -869,6 +869,189 @@ function paganHolidays(date) {
 }
 
 // ============================================================================
+// DEVOTIONAL CONTENT
+// ============================================================================
+
+// Seasonal prayers for each Wheel of the Year festival
+const SEASONAL_PRAYERS = {
+  'Ostara': [
+    "Great Spirit of Spring, as day equals night, I welcome the returning light. May the seeds I plant today—thoughts, deeds, intentions—grow strong in the warming earth. Bless the balance, bless the becoming.",
+    "Lady of the Dawn, Lord of the Green, at this equilibrium I stand between. Winter releases, summer approaches. Grant me clarity to choose what to nurture, courage to release what no longer serves."
+  ],
+  'Beltane': [
+    "Bright Fire of Bel, Sacred Flame of Life, I dance at the threshold of summer. May passion ignite my purpose, may joy fuel my journey. As the veil thins between worlds, let my heart open to all possibilities.",
+    "Great Mother, Horned God, in this union of fire and flower, I celebrate the creative force that moves through all things. Bless my work, my loves, my wild nature. So mote it be."
+  ],
+  'Litha': [
+    "Sun King at zenith, longest day, brightest light. I honor your fullness, your generosity, your tireless giving. May I shine as boldly in my own life, sharing my gifts without reservation. The oak stands tall, the meadow blooms.",
+    "At this peak, I pause in gratitude. For every dawn that rose, every crop that grew, every breath drawn in your light. Though the wheel turns toward darkness, this moment of fullness is eternal."
+  ],
+  'Lughnasadh': [
+    "Lugh of Many Skills, God of Harvest, I reap what I have sown. Not only grain, but wisdom from experience, strength from challenge, love from connection. May my hands be generous with this bounty.",
+    "First fruits offered, first gratitude spoken. Mother Earth, thank you for sustaining me. Let me share freely, knowing abundance flows through generosity. The sickle cuts, the grain falls, the cycle continues."
+  ],
+  'Mabon': [
+    "Equal night returns, balance restored. I gather the second harvest—lessons learned, relationships deepened, inner crops ripened. Thank you for the light half of the year, for growth visible and invisible.",
+    "As shadows lengthen, I honor the darkness too. It holds the seeds of next spring. May I rest well in the coming quiet, dreaming the world anew."
+  ],
+  'Samhain': [
+    "Ancestors near, veil at its thinnest. I honor those who walked before, whose blood runs in my veins, whose wisdom lives in my bones. Guide me through the dark half of the year. The old year dies; the new is conceived in shadow.",
+    "Great Crone, Wise One, keeper of mysteries, I release what must die. Grief, regret, outworn patterns—I commit them to your cauldron. Transform them. From death, life. From endings, beginnings."
+  ],
+  'Yule': [
+    "Longest night, rebirth of the Sun. In this sacred darkness, the Child of Promise is born. I kindle my inner flame, however small. It will grow. The Oak King returns; the Holly King yields. Hope is not lost—it is gestating.",
+    "Mother Night, hold me in your starry womb. Father Sun, return to us. I wait in faith, knowing the light always returns. This is the promise, this is the truth written in the turning of the world."
+  ],
+  'Imbolc': [
+    "Brigid of the Sacred Flame, Keeper of the Well, Midwife of Spring. The ewes lactate, the sap rises, the first snowdrops pierce the frost. Bless my hearth, my hands, my heart. Kindle inspiration in the cold ash.",
+    "At this quickening, I prepare. Purify the space, bless the tools, set intentions for the growing season. What stirs beneath the surface? I listen. I wait. I trust the unseen growth."
+  ]
+};
+
+// Moon phase prayers
+const MOON_PRAYERS = {
+  'New Moon': [
+    "Dark Moon, Silent One, in your mystery I plant intention. What do I wish to grow? I speak it to the void, trusting the unseen. The cycle begins anew.",
+    "Lady of Beginnings, I release the past cycle. I empty my cup to receive the new. In darkness, all things are possible."
+  ],
+  'Waxing Crescent': [
+    "Young Moon, growing light, I nurture what I have begun. Small steps, patient tending. The seed pushes toward the surface.",
+    "Each night you grow. Each day I build. Momentum gathers. I trust the process."
+  ],
+  'First Quarter': [
+    "Half-full Moon, decision point. Challenges arise—this is the test. I meet obstacles with determination. The structure takes shape.",
+    "First Quarter, square to the Sun, tension creates strength. I act with courage. What I build now will stand."
+  ],
+  'Waxing Gibbous': [
+    "Nearly full, anticipation builds. I refine, adjust, perfect. The harvest approaches. Patience and attention to detail.",
+    "Gibbous Moon, you teach me that almost-there is not there. I complete what needs completing. Excellence in the details."
+  ],
+  'Full Moon': [
+    "Full Moon, Mother at her brightest. Illumination reveals all. I celebrate completion, acknowledge truth, release what no longer serves. The tide is high; I ride it.",
+    "Lady of Light, your radiance touches everything. Shadows flee. In this clarity, I see myself truly. Gratitude for the harvest, wisdom for the waning."
+  ],
+  'Waning Gibbous': [
+    "Disseminating Moon, share the wisdom. Teach what you've learned. The fruit is eaten; the seeds are saved. Generosity completes the cycle.",
+    "Waning light, you teach release. I share my bounty, my insights, my love. What I give away returns transformed."
+  ],
+  'Last Quarter': [
+    "Last Quarter, crisis in consciousness. What must be released? I cut away the dead wood. The compost feeds next spring's growth.",
+    "Waning square, internal harvest. I review, integrate, let go. Forgiveness for self and others. The slate clears."
+  ],
+  'Waning Crescent': [
+    "Balsamic Moon, the surrender. Rest now. Dream the next cycle. The veil thins; intuition speaks loudest. I listen in the quiet.",
+    "Old Moon, Crone Moon, you teach the grace of endings. I release all attachment. Empty, I am ready for the new."
+  ]
+};
+
+// Celtic tree month devotions
+const TREE_DEVOTIONS = {
+  'Birch': "Birch, Lady of the Woods, pioneer spirit. You colonize the bare earth, preparing the way for others. Teach me to begin again, to purify my space, to be the first green in spring.",
+  'Rowan': "Rowan, Quickening Tree, protector against enchantment. Your red berries feed the birds through winter. Shield my boundaries, clarify my vision, keep me safe on the path.",
+  'Ash': "Ash, World Tree, Yggdrasil's kin. Your roots drink from the well of wisdom, your branches hold the heavens. Connect me—above and below, within and without. Show me the pattern.",
+  'Alder': "Alder, King of the Waters, courage in the flood. You strengthen the riverbank, you bleed red when cut. Grant me courage to stand in the flow, to speak truth in the storm.",
+  'Willow': "Willow, Moon's Tree, weeper by the water. You bend but never break. Teach me flexibility, intuition, the wisdom of grief that cleanses. Let me flow with feeling.",
+  'Hawthorn': "Hawthorn, Fairy Thorn, guardian of the threshold. Your thorns protect, your blossoms herald summer. Purify my heart, guard my transitions, open the way to the Otherworld.",
+  'Oak': "Oak, King of the Forest, doorway to the gods. Your acorns feed nations, your wood builds temples. Grant me sovereignty, endurance, the strength to shelter others.",
+  'Holly': "Holly, Winter King, evergreen warrior. Your berries feed the birds in deepest cold. Protect me through darkness, keep my spirit green, crown me with victory.",
+  'Hazel': "Hazel, Tree of Wisdom, nine nuts of knowledge. Salmon eat them and gain all knowing. Drop a nut into my well. Inspire my poetry, awaken my inner sage.",
+  'Vine': "Vine, Joy Bringer, blood of the earth fermented. You teach ecstasy, prophecy, the spiral dance. Let me taste the divine madness, the joy that cracks open the ordinary.",
+  'Ivy': "Ivy, Spiral Walker, binder and climber. You climb the oak, you bind the wound. Teach me determination, the spiral path that returns deeper each turn. What I bind, I understand.",
+  'Reed': "Reed, Wind's Voice, instrument of the gods. Pan's pipes, the bard's breath. Teach me communication, music in the mundane, the message carried on the air.",
+  'Elder': "Elder, Crone's Tree, gateway to regeneration. Your flowers heal, your berries vision, your wood burns hottest. Guide me through transformation. Death is not the end.",
+  'Nameless Day': "Nameless Day, outside time, pure potential. No tree claims you, no ogham marks you. In this void, I am free. I dream the world anew."
+};
+
+// Planetary hour invocations
+const PLANETARY_INVOCATIONS = {
+  'Sun': "Radiant Helios, Golden Eye, source of all life. Illumine my path, vitalize my purpose. May I shine with integrity.",
+  'Moon': "Silver Selene, Mother of Tides, keeper of mysteries. Guide my intuition, nurture my emotions. May I flow with wisdom.",
+  'Mercury': "Swift Hermes, Messenger, weaver of words. Sharpen my mind, bless my communications. May I speak and listen with clarity.",
+  'Venus': "Fair Aphrodite, Star of Love, weaver of beauty. Open my heart, harmonize my relationships. May I love and be loved well.",
+  'Mars': "Red Ares, Warrior Spirit, defender of truth. Grant me courage, direct my will. May I fight for what matters with honor.",
+  'Jupiter': "Great Zeus, King of Gods, expander of horizons. Bless my growth, magnify my wisdom. May I trust the abundance of the universe.",
+  'Saturn': "Ancient Kronos, Lord of Time, teacher of boundaries. Structure my days, deepen my discipline. May I build what endures.",
+  'Uranus': "Awakener Ouranos, liberator, breaker of chains. Free me from stagnation, inspire innovation. May I embrace necessary change.",
+  'Neptune': "Mystic Poseidon, dreamer, dissolver of veils. Deepen my compassion, connect me to the Whole. May I serve the greater vision.",
+  'Pluto': "Dark Hades, transformer, lord of rebirth. Guide me through the underworld. May I die to the false and rise true."
+};
+
+// Daily devotional generator
+function generateDevotional(date, sunLon, mp, celticTree, coligny, pHours, holidays, wheelDates) {
+  let devotional = '';
+  
+  // 1. Seasonal Prayer (closest Wheel of Year festival)
+  let closestSabbat = null;
+  let minDiff = 360;
+  for (const [name, info] of Object.entries(wheelDates)) {
+    // Circular distance: shortest arc between two angles
+    const rawDiff = Math.abs(sunLon - info.solarLon);
+    const diff = rawDiff > 180 ? 360 - rawDiff : rawDiff;
+    if (diff < minDiff) {
+      minDiff = diff;
+      closestSabbat = name;
+    }
+  }
+  
+  // Map full sabbat name to prayer key
+  const prayerKeyMap = {
+    'Ostara (Spring Equinox)': 'Ostara',
+    'Beltane': 'Beltane',
+    'Litha (Summer Solstice)': 'Litha',
+    'Lughnasadh/Lammas': 'Lughnasadh',
+    'Mabon (Autumn Equinox)': 'Mabon',
+    'Samhain': 'Samhain',
+    'Yule (Winter Solstice)': 'Yule',
+    'Imbolc': 'Imbolc'
+  };
+  const prayerKey = prayerKeyMap[closestSabbat] || closestSabbat;
+  
+  if (closestSabbat && SEASONAL_PRAYERS[prayerKey]) {
+    const prayers = SEASONAL_PRAYERS[prayerKey];
+    const dayOfYear = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / (1000*60*60*24));
+    const prayerIdx = dayOfYear % prayers.length;
+    devotional += `### 🕊️ Daily Devotional\n\n`;
+    devotional += `**Seasonal Prayer (${prayerKey} season):**\n`;
+    devotional += `> ${prayers[prayerIdx]}\n\n`;
+  }
+  
+  // 2. Moon Phase Invocation
+  if (MOON_PRAYERS[mp.phaseName]) {
+    const moonPrayers = MOON_PRAYERS[mp.phaseName];
+    const dayOfMonth = date.getDate();
+    const prayerIdx = dayOfMonth % moonPrayers.length;
+    devotional += `**Moon Phase Invocation (${mp.phaseName}):**\n`;
+    devotional += `> ${moonPrayers[prayerIdx]}\n\n`;
+  }
+  
+  // 3. Tree Month Devotion
+  const treeName = celticTree.name === 'Nameless Day' ? 'Nameless Day' : celticTree.name;
+  if (TREE_DEVOTIONS[treeName]) {
+    devotional += `**Tree Month Meditation (${celticTree.ogham} ${treeName}):**\n`;
+    devotional += `> ${TREE_DEVOTIONS[treeName]}\n\n`;
+  }
+  
+  // 4. Current Planetary Hour Invocation
+  const currentHour = pHours.hours.find(h => h.current);
+  if (currentHour && PLANETARY_INVOCATIONS[currentHour.ruler]) {
+    devotional += `**Planetary Hour Blessing (${currentHour.symbol} ${currentHour.ruler}):**\n`;
+    devotional += `> ${PLANETARY_INVOCATIONS[currentHour.ruler]}\n\n`;
+  }
+  
+  // 5. Holiday-specific addition
+  for (const hol of holidays) {
+    if (hol.exact && hol.type !== 'Lunar') {
+      devotional += `**${hol.name} Blessing:**\n`;
+      devotional += `> On this sacred day of ${hol.theme.toLowerCase()}, I align with the ancient rhythm. `;
+      devotional += `May the power of this turning infuse my life with meaning and magic.\n\n`;
+      break; // Only one exact holiday per day
+    }
+  }
+  
+  return devotional;
+}
+
+// ============================================================================
 // DRUIDIC TEACHING
 // ============================================================================
 
@@ -1056,6 +1239,10 @@ module.exports = async function almanac(dateStr) {
     output += `- **${name}** (${info.type}, ${info.zodiac}): ${dateStr} UT\n`;
   }
   output += '\n';
+  
+  // Daily Devotional
+  const devotional = generateDevotional(date, sunLon, mp, celticTree, coligny, pHours, holidays, wheelDates);
+  output += devotional;
   
   // Druidic Teaching
   output += `### 🌿 Druidic Teaching of the Day\n`;
