@@ -18,6 +18,13 @@ all_day: false
 
 ---
 
+## 🌙 Almanac
+*Moon phase, Western/Celtic/Chinese astrology, astronomical events, pagan holidays, and druidic teachings for {{ LOG_DATE }}*
+
+> **Note:** This section requires the Templater version of the template (`daily_log_template_templater.md`) with the `almanac.js` user script to auto-populate. For manual use, consult your preferred almanac/ephemeris.
+
+---
+
 ## 📋 Template Variables Reference
 *For Templater / manual fill — copy this block to a snippet if helpful*
 

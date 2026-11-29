@@ -18,6 +18,20 @@ all_day: false
 
 ---
 
+## 🌙 Almanac
+<%* 
+  try {
+    const almanac = require(`${tp.config.config_dir}/../Scripts/almanac.js`);
+    const today = tp.date.now('YYYY-MM-DD');
+    const result = await almanac(today);
+    tR += result;
+  } catch (e) {
+    tR += `*Almanac unavailable: ${e.message}*`;
+  }
+%>
+
+---
+
 ## 📋 Template Variables Reference
 *For Templater / manual fill — copy this block to a snippet if helpful*
 

@@ -253,6 +253,7 @@
   },
   "active": "8cb2c50e077a4122",
   "lastOpenFiles": [
+    "Scripts/almanac.js",
     "journal/2026-11-26.md",
     "journal/2026-11-28.md",
     "Editors/Vault_Editor_Workflows.md",
@@ -279,7 +280,6 @@
     "Languages/Japanese/36_News_and_Media_Japanese.md",
     "Languages/Japanese/35_Modern_Literature_Reading_Guide.md",
     "Languages/Japanese/34_Classical_Japanese_Basics.md",
-    "Languages/Japanese/33_Specialized_Vocabulary.md",
     "Languages/Japanese",
     "Languages",
     "Chess/tools/position-matcher.html",
