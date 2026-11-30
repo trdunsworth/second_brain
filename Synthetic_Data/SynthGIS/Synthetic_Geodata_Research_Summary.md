@@ -156,65 +156,88 @@
 
 ---
 
-## 7. Recommended Generation Pipeline Architecture
+## 7. Recommended Generation Pipeline Architecture (Updated with Terrain & H3)
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ 1. SEED & CONFIG                                                │
-│    - numpy.random.default_rng(seed)                             │
-│    - YAML config: extent, CRS, street hierarchy, zone specs    │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│ 2. BOUNDARY & HYDROLOGY (Deterministic)                         │
-│    - ProvisioningPolygon (outer bounds)                         │
-│    - PSAP / ESB polygons (nested, no gaps)                      │
-│    - River/creek (forces bridges, shapes blocks)                │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│ 3. STREET NETWORK (Seeded Procedural)                           │
-│    a) Arterial backbone (grid + organic)                        │
-│    b) Collector network (momepy gdf_to_nx + PySGN)              │
-│    c) Local streets (subdivision, cul-de-sacs)                  │
-│    d) Topology cleanup: split at intersections, snap, validate  │
-│    e) Address range assignment (CLDXF parity)                   │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│ 4. BLOCKS & PARCELS                                             │
-│    a) momepy.morphological_tessellation(buildings) → blocks    │
-│    b) shapely.ops.polygonize(streets) → block polygons         │
-│    c) Subdivide blocks → parcels (setback offsets)              │
-│    d) Land use zoning (residential/commercial/industrial)      │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│ 5. BUILDINGS & ADDRESS POINTS                                   │
-│    a) Building footprints per parcel (stochastic, seeded)       │
-│    b) SiteStructureAddressPoint per structure (CLDXF fields)    │
-│    c) Sub-address: Building/Floor/Unit/Room/Seat               │
-│    d) Placement: centroid / entrance / structure access         │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│ 6. OPERATIONAL LAYERS (CAD/Dispatch)                            │
-│    - Stations (Fire/Police/EMS)                                 │
-│    - Response zones / beats                                     │
-│    - Run cards (zone → apparatus mapping)                       │
-│    - Hospitals / destinations                                   │
-│    - Travel-time network (speed, one-way, class)                │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│ 7. VALIDATION & EXPORT                                          │
-│    a) PostGIS load → topology checks (ST_IsValid, QC SQL)       │
-│    b) QGIS visual review                                        │
-│    c) Export GeoPackage (pyogrio) + metadata                    │
-│    d) LoST-style point-in-polygon service (optional)            │
-└─────────────────────────────────────────────────────────────────┘
++-------------------------------------------------------------+
+| 1. SEED & CONFIG (+ optional DEM input)                     |
+|    - numpy.random.default_rng(seed)                         |
+|    - YAML config: extent, CRS, street hierarchy, zone specs |
+|    - Optional: DEM path, terrain constraints, H3 resolution |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 2. TERRAIN & HYDROLOGY (NEW: DEM-driven)                    |
+|    - Load DEM (rasterio/rioxarray) -> reproject to target  |
+|    - Compute slope, aspect, flow accumulation (xarray)      |
+|    - Derive stream network from DEM (replaces procedural)   |
+|    - Watershed boundaries for natural zoning                |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 3. BOUNDARIES (terrain-informed)                            |
+|    - Provisioning follows watershed/ridge lines             |
+|    - PSAP/ESB aligned to terrain features                   |
+|    - No gaps/overlaps (Voronoi clipped to provisioning)     |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 4. STREET NETWORK (terrain-constrained)                     |
+|    a) Arterials follow ridges/valleys, avoid steep slopes   |
+|    b) Collector network (momepy gdf_to_nx + PySGN)          |
+|    c) Local streets (subdivision, cul-de-sacs)              |
+|    d) Grade constraints from DEM (max_grade config)         |
+|    e) Bridges at stream crossings (from derived hydrology)  |
+|    f) Address range assignment (CLDXF parity)               |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 5. BLOCKS & PARCELS (H3-indexed)                            |
+|    a) shapely.ops.polygonize(streets) -> block polygons     |
+|    b) H3 polyfill for multi-resolution spatial partitioning |
+|    c) Slope/aspect/elevation zoning suitability (rasterstats)|
+|    d) Subdivide blocks -> parcels (setback offsets)         |
+|    e) Land use zoning driven by terrain suitability         |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 6. BUILDINGS & ADDRESS POINTS (elevation-aware)             |
+|    a) Building footprints per parcel (stochastic, seeded)   |
+|    b) Ground elevation from DEM + building height = true Z  |
+|    c) SiteStructureAddressPoint per structure (CLDXF)       |
+|    d) Sub-address: Building/Floor/Unit/Room/Seat            |
+|    e) Placement: entrance > centroid > parcel centroid      |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 7. OPERATIONAL LAYERS (H3 zones for SynthCCD)               |
+|    - Stations (Fire/Police/EMS)                             |
+|    - Response zones as H3 cells (not polygons)              |
+|    - Run cards (H3 zone -> apparatus mapping)               |
+|    - Hospitals / destinations                               |
+|    - Travel-time isochrones -> H3 aggregation               |
+|    - Travel-time network (speed, one-way, class, grade)     |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 8. VALIDATION (ESDA + Raster)                               |
+|    a) Topology: ST_IsValid, QC SQL (PostGIS)                |
+|    b) Morphology: Moran's I, LISA, Getis-Ord vs. benchmarks |
+|    c) Terrain consistency: building base Z approx DEM + ht  |
+|    d) Spatial regression: validate param->morphology        |
+|    e) QGIS visual review                                    |
++-------------------------------------------------------------+
+                              v
++-------------------------------------------------------------+
+| 9. EXPORT (GeoPackage + optional rasters)                   |
+|    - Vector layers (NENA-STA-006.3 compliant)               |
+|    - Raster bands: DEM, slope, aspect, pop density,         |
+|      travel-time surfaces (GeoPackage raster support)       |
+|    - H3 index tables for SynthCCD dispatch integration      |
+|    - Metadata: seed, CRS, H3 resolution, calibration model  |
+|    - Cartopy publication maps (optional)                    |
++-------------------------------------------------------------+
 ```
-
 ---
 
 ## 8. Morphological Realism Targets (from Literature)

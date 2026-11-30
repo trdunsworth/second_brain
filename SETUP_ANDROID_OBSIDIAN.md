@@ -8,9 +8,9 @@
 
 ## Prerequisites
 
-- [ ] GitHub account (you have this)
+- [x] GitHub account (you have this) ✅ 2026-11-30
 - [ ] GitHub Personal Access Token (PAT) with `repo` scope
-- [ ] Obsidian installed on Android (from Play Store or F-Droid)
+- [x] Obsidian installed on Android (from Play Store or F-Droid) ✅ 2026-11-30
 - [ ] Termux installed on Android (from F-Droid **only** - Play Store version is outdated)
 - [ ] Termux:API installed (from F-Droid)
 - [ ] SSH key pair generated (or use HTTPS with PAT)

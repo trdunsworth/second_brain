@@ -88,6 +88,21 @@ hydrology:
   min_width_m: 10
   max_width_m: 50
 
+# Terrain & DEM (NEW)
+terrain:
+  dem_path: null                    # Path to input DEM (GeoTIFF); null = flat terrain
+  max_grade_pct: 8.0                # Maximum street grade (%); 0 = no constraint
+  derive_hydrology_from_dem: false  # If true, derive streams from DEM flow accumulation
+  flow_accum_threshold: 1000        # Flow accumulation threshold for stream derivation
+  slope_threshold_deg: 15.0         # Max slope for development (zoning constraint)
+
+# H3 Spatial Indexing (NEW)
+h3:
+  enabled: false
+  resolution: 9                     # H3 resolution (9 = ~174m edge, ~0.1 km²)
+  zones_as_h3: false                # Export response zones as H3 cells
+  isochrones_as_h3: false           # Export isochrones as H3 aggregation
+
 addressing:
   scheme: "grid_quadrant"        # or "mile_marker", "sequential"
   quadrant_origin: "center"      # SW/NE/etc.

@@ -13,26 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-11-29.md",
+                "file": "journal/2026-11-30.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-11-29"
-            }
-          },
-          {
-            "id": "d3ffe950c02eeb27",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "SETUP_ANDROID_OBSIDIAN.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "SETUP_ANDROID_OBSIDIAN"
+              "title": "2026-11-30"
             }
           },
           {
@@ -52,7 +38,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -268,21 +254,35 @@
   },
   "active": "62112e7700d11e7c",
   "lastOpenFiles": [
-    "Synthetic_Data/SynthGIS/README.md",
-    "Synthetic_Data/SynthGIS/SynthGIS_Architecture_Design.md",
-    "SETUP_ANDROID_OBSIDIAN.md",
-    "journal/2026-11-29.md",
-    "Synthetic_Data_Engineering/06_Case_Studies/Case_Study_Template.md",
-    "Synthetic_Data_Engineering/10_Resources/Index.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Vendor_Evaluation.md",
-    "Synthetic_Data_Engineering/09_Best_Practices/Quality_Gates.md",
-    "Synthetic_Data_Engineering/07_Pricing/Pricing_Guide.md",
-    "Synthetic_Data_Engineering/05_Client_Engagement/Engagement_Process.md",
-    "Synthetic_Data_Engineering/04_Project_Templates/Project_Spec_Template.md",
-    "Synthetic_Data_Engineering/03_Tech_Stack/Stack.md",
-    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
-    "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
-    "Synthetic_Data_Engineering/00_Overview/00_Index.md",
+    "Languages/Esperanto/README.md",
+    "Languages/Esperanto/38_Translation_Theory_and_Practice.md",
+    "journal/2026-11-30.md",
+    "Languages/Esperanto/37_Poetry_and_Wordplay.md",
+    "Languages/Esperanto/36_Speaking_Fluency_Drills.md",
+    "Languages/Esperanto/35_Writing_Essays_and_Articles.md",
+    "Languages/Esperanto/34_Listening_Native_Speech.md",
+    "Languages/Esperanto/33_Reading_Original_Literature.md",
+    "Languages/Esperanto/32_Connectors_and_Discourse_Markers.md",
+    "Languages/Esperanto/31_Conditional_Reasoning.md",
+    "Languages/Esperanto/30_Passive_Voice_Alternatives.md",
+    "Languages/Esperanto/29_Advanced_Correlative_Usage.md",
+    "Languages/Esperanto/28_Stylistics_and_Register.md",
+    "Languages/Esperanto/27_Word_Building_Workshop.md",
+    "Languages/Esperanto/26_Idioms_and_Fixed_Expressions.md",
+    "Languages/Esperanto/25_Specialized_Vocabulary_Thematic.md",
+    "Languages/Esperanto/24_Negation.md",
+    "Languages/Esperanto/23_Comparatives_and_Superlatives.md",
+    "Languages/Esperanto/22_Adverbs_and_Adverbial_Phrases.md",
+    "Languages/Esperanto/21_Advanced_Prepositions.md",
+    "Languages/Esperanto/20_Word_Order_and_Emphasis.md",
+    "Languages/Esperanto/19_Indirect_Speech.md",
+    "Languages/Esperanto/18_Relative_Clauses.md",
+    "Languages/Esperanto/17_Subordinate_Clauses.md",
+    "Languages/Esperanto/16_Compound_Tenses.md",
+    "Languages/Esperanto/15_Participles_Passive.md",
+    "Languages/Esperanto",
+    "Synthetic_Data/SynthGIS/update_pipeline2.py",
+    "Synthetic_Data/SynthGIS/update_pipeline.py",
     "Synthetic_Data_Engineering/10_Resources",
     "Synthetic_Data_Engineering/09_Best_Practices",
     "Synthetic_Data_Engineering/08_Tools_Platforms",
@@ -290,20 +290,6 @@
     "Synthetic_Data_Engineering/06_Case_Studies",
     "Synthetic_Data_Engineering/05_Client_Engagement",
     "Synthetic_Data_Engineering/04_Project_Templates",
-    "Synthetic_Data_Engineering/03_Tech_Stack",
-    "Synthetic_Data_Engineering/02_Methodology",
-    "Synthetic_Data_Engineering/01_Services",
-    "HOTKEYS.md",
-    "journal/Delete 29.md",
-    "journal/2026-11-28.md",
-    "journal/2026-11-26.md",
-    "Editors/Vault_Editor_Workflows.md",
-    "Editors/Helix_Usage.md",
-    "Editors/Kakoune_Usage.md",
-    "Editors/Neovim_Distro_Guide.md",
-    "Editors/Neovim_Usage.md",
-    "Editors/Emacs_Org_Mode.md",
-    "Editors/Emacs_Usage.md",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image8.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image6.jpg",

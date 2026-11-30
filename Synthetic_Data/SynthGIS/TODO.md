@@ -198,6 +198,15 @@ uv run synthgis nena-report --schema config/nena_schema_v3.yaml --output docs/ne
 | **M17** | **Regional Assembly & Merging** | 🟡 Planned |
 | **M18** | **Advanced Growth Simulation** | 🟡 Planned |
 
+### New Milestones: Library Integration & Enhanced Capabilities (M19-M22)
+
+| Milestone | Task | Status |
+|-----------|------|--------|
+| **M19** | **Raster & Terrain Integration** | 🟡 Planned |
+| **M20** | **H3 Spatial Indexing** | 🟡 Planned |
+| **M21** | **ESDA Validation & ML Calibration** | 🟡 Planned |
+| **M22** | **Cartographic Visualization & Geocoding** | 🟡 Planned |
+
 ### Remaining Tasks (M15-M18)
 - [ ] **M15 - Core Persistence & Versioning**
   - [ ] Metadata layer with semantic versioning in GeoPackage
@@ -227,6 +236,49 @@ uv run synthgis nena-report --schema config/nena_schema_v3.yaml --output docs/ne
   - [ ] Automated calibration from OSM (inverse problem)
   - [ ] Export to CityJSON / 3D Tiles / Cesium
   - [ ] SynthCCD integration at specific versions
+
+### Remaining Tasks (M19-M22: Library Integration)
+
+- [ ] **M19 - Raster & Terrain Integration**
+  - [ ] Add `terrain.py` module (DEM loading, slope/aspect, flow accumulation)
+  - [ ] Integrate `rasterio`, `rasterstats`, `rioxarray`, `xarray`, `h5netcdf`
+  - [ ] DEM-constrained street generation (grade limits, ridge/valley alignment)
+  - [ ] DEM-derived hydrology (replace procedural streams)
+  - [ ] Terrain-informed zoning (slope/aspect suitability via rasterstats)
+  - [ ] 3D building base elevation from DEM
+  - [ ] Raster bands in GeoPackage export (DEM, slope, aspect, pop density, travel time)
+  - [ ] `--dem` CLI flag for `generate` command
+  - [ ] `--raster-check` CLI flag for `validate` command
+
+- [ ] **M20 - H3 Spatial Indexing**
+  - [ ] Add `h3_index.py` module (polyfill, k-ring, parent/child, isochrone aggregation)
+  - [ ] Integrate `h3` library
+  - [ ] Town partitioning into H3 grid for spatial operations
+  - [ ] Response zones as H3 cells (SynthCCD dispatch integration)
+  - [ ] Isochrone computation → H3 aggregation
+  - [ ] Multi-resolution H3 for regional assembly (M17+)
+  - [ ] H3 index tables in GeoPackage export
+  - [ ] `h3-export` CLI command
+
+- [ ] **M21 - ESDA Validation & ML Calibration**
+  - [ ] Add `validation/morphology.py` (Moran's I, LISA, Getis-Ord G*)
+  - [ ] Integrate `esda`, `spreg`, explicit `libpysal`
+  - [ ] Add `calibration/` package (sampler, metrics, trainer, inverse)
+  - [ ] Integrate `xgboost`, `statsmodels`, `scikit-learn`
+  - [ ] Latin Hypercube parameter sampling for calibration
+  - [ ] Morphology metrics computation (momepy) for training data
+  - [ ] XGBoost inverse model: target morphology → generation parameters
+  - [ ] Spatial regression for parameter sensitivity analysis
+  - [ ] `calibrate` CLI command with OSM target city
+  - [ ] Notebook: `04_calibrate_from_osm.ipynb`
+
+- [ ] **M22 - Cartographic Visualization & Geocoding**
+  - [ ] Add `viz/mapping.py` (Cartopy publication maps)
+  - [ ] Integrate `cartopy`, `geopy`
+  - [ ] Cartographic map export: projections, scale bar, north arrow, graticules
+  - [ ] Synthetic address validation against Nominatim/Photon
+  - [ ] `export-map` CLI command
+  - [ ] Batch geocoding validation for QA
 
 ---
 
@@ -319,6 +371,21 @@ zoning:
     proportion: 0.7
     min_parcel_sqm: 500
     # ...
+
+# Terrain & DEM (NEW)
+terrain:
+  dem_path: "data/dem.tif"      # Path to input DEM (GeoTIFF); null = flat terrain
+  max_grade_pct: 8.0            # Maximum street grade (%); 0 = no constraint
+  derive_hydrology_from_dem: true
+  flow_accum_threshold: 1000
+  slope_threshold_deg: 15.0
+
+# H3 Spatial Indexing (NEW)
+h3:
+  enabled: true
+  resolution: 9
+  zones_as_h3: true
+  isochrones_as_h3: true
 ```
 
 ---
