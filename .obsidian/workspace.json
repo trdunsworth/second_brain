@@ -8,17 +8,31 @@
         "type": "tabs",
         "children": [
           {
-            "id": "8cb2c50e077a4122",
+            "id": "80270267eeddec14",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-11-28.md",
+                "file": "journal/2026-11-29.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-11-28"
+              "title": "2026-11-29"
+            }
+          },
+          {
+            "id": "d3ffe950c02eeb27",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "SETUP_ANDROID_OBSIDIAN.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "SETUP_ANDROID_OBSIDIAN"
             }
           },
           {
@@ -37,7 +51,8 @@
               "title": "HOTKEYS"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -251,11 +266,37 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "8cb2c50e077a4122",
+  "active": "62112e7700d11e7c",
   "lastOpenFiles": [
-    "Scripts/almanac.js",
-    "journal/2026-11-26.md",
+    "Synthetic_Data/SynthGIS/README.md",
+    "Synthetic_Data/SynthGIS/SynthGIS_Architecture_Design.md",
+    "SETUP_ANDROID_OBSIDIAN.md",
+    "journal/2026-11-29.md",
+    "Synthetic_Data_Engineering/06_Case_Studies/Case_Study_Template.md",
+    "Synthetic_Data_Engineering/10_Resources/Index.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Vendor_Evaluation.md",
+    "Synthetic_Data_Engineering/09_Best_Practices/Quality_Gates.md",
+    "Synthetic_Data_Engineering/07_Pricing/Pricing_Guide.md",
+    "Synthetic_Data_Engineering/05_Client_Engagement/Engagement_Process.md",
+    "Synthetic_Data_Engineering/04_Project_Templates/Project_Spec_Template.md",
+    "Synthetic_Data_Engineering/03_Tech_Stack/Stack.md",
+    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
+    "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
+    "Synthetic_Data_Engineering/00_Overview/00_Index.md",
+    "Synthetic_Data_Engineering/10_Resources",
+    "Synthetic_Data_Engineering/09_Best_Practices",
+    "Synthetic_Data_Engineering/08_Tools_Platforms",
+    "Synthetic_Data_Engineering/07_Pricing",
+    "Synthetic_Data_Engineering/06_Case_Studies",
+    "Synthetic_Data_Engineering/05_Client_Engagement",
+    "Synthetic_Data_Engineering/04_Project_Templates",
+    "Synthetic_Data_Engineering/03_Tech_Stack",
+    "Synthetic_Data_Engineering/02_Methodology",
+    "Synthetic_Data_Engineering/01_Services",
+    "HOTKEYS.md",
+    "journal/Delete 29.md",
     "journal/2026-11-28.md",
+    "journal/2026-11-26.md",
     "Editors/Vault_Editor_Workflows.md",
     "Editors/Helix_Usage.md",
     "Editors/Kakoune_Usage.md",
@@ -263,32 +304,6 @@
     "Editors/Neovim_Usage.md",
     "Editors/Emacs_Org_Mode.md",
     "Editors/Emacs_Usage.md",
-    "Editors/README.md",
-    "Editors",
-    "journal/2026-11-25.md",
-    "HOTKEYS.md",
-    "Synthetic_Data/SynthGIS/TODO.md",
-    "Synthetic_Data/04_Tabular_Data.md",
-    "Synthetic_Data/03_Faker_Deep_Dive.md",
-    "Synthetic_Data/02_Python_Libraries.md",
-    "Languages/Japanese/Appendix_D_Practice_Templates.md",
-    "Languages/Japanese/Appendix_C_Immersion_Resources.md",
-    "Languages/Japanese/Appendix_B_Anki_Deck_Structure.md",
-    "Languages/Japanese/Appendix_A_Kanji_Roadmap.md",
-    "Languages/Japanese/38_Translation_Notes.md",
-    "Languages/Japanese/37_Academic_and_Formal_Writing.md",
-    "Languages/Japanese/36_News_and_Media_Japanese.md",
-    "Languages/Japanese/35_Modern_Literature_Reading_Guide.md",
-    "Languages/Japanese/34_Classical_Japanese_Basics.md",
-    "Languages/Japanese",
-    "Languages",
-    "Chess/tools/position-matcher.html",
-    "Chess/tools/style-selector.html",
-    "Chess/tools/repertoire-viewer.html",
-    "Chess/tools",
-    "Chess/notes/04-Style-System",
-    "Chess/notes/03-Endgames",
-    "Chess/notes/02-Middlegame",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image8.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image6.jpg",
