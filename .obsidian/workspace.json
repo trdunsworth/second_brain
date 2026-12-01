@@ -37,8 +37,7 @@
               "title": "HOTKEYS"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -252,11 +251,13 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "62112e7700d11e7c",
+  "active": "80270267eeddec14",
   "lastOpenFiles": [
+    "HOTKEYS.md",
+    "Languages/Esperanto/00_Overview_and_Roadmap.md",
+    "journal/2026-11-30.md",
     "Languages/Esperanto/README.md",
     "Languages/Esperanto/38_Translation_Theory_and_Practice.md",
-    "journal/2026-11-30.md",
     "Languages/Esperanto/37_Poetry_and_Wordplay.md",
     "Languages/Esperanto/36_Speaking_Fluency_Drills.md",
     "Languages/Esperanto/35_Writing_Essays_and_Articles.md",
@@ -278,8 +279,6 @@
     "Languages/Esperanto/19_Indirect_Speech.md",
     "Languages/Esperanto/18_Relative_Clauses.md",
     "Languages/Esperanto/17_Subordinate_Clauses.md",
-    "Languages/Esperanto/16_Compound_Tenses.md",
-    "Languages/Esperanto/15_Participles_Passive.md",
     "Languages/Esperanto",
     "Synthetic_Data/SynthGIS/update_pipeline2.py",
     "Synthetic_Data/SynthGIS/update_pipeline.py",
