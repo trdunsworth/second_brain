@@ -10,13 +10,14 @@
 
 ### 1. Public Safety Synthetic Data (Core IP)
 
-| Service | Description | Deliverables | Timeline | Effort |
-|---------|-------------|--------------|----------|--------|
-| **SynthCCD: CAD Incident Generation** | Synthetic 9-1-1 incidents with full lifecycle timestamps, realistic addresses, agency/priority distributions | CSV/Parquet/JSON + data dictionary + QC report | 1–5 days | S–M |
-| **SynthCCD: Call Volume Generation** | Hourly 911/non-emergency/abandoned/outbound counts with diurnal/seasonal patterns | Time series (CSV/Parquet) + pattern config | 1–2 days | S |
-| **SynthGIS: Synthetic Geography** | NENA-compliant road network, parcels, address points, boundaries, 3D buildings | GeoPackage, Shapefile, GraphML, PostGIS SQL | 2–10 days | M–L |
-| **Integrated PSAP Dataset** | Linked geography + incidents + call volumes for a simulated jurisdiction | Complete dataset bundle + integration guide | 1–2 weeks | L |
-| **Dispatch Simulation Scenarios** | Staffing experiments, policy tests, equity analysis on synthetic workloads | Experiment results, statistical comparison, visualizations | 2–4 weeks | L–XL |
+| Service                                               | Description                                                                                                       | Deliverables                                               | Timeline  | Effort |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------- | ------ |
+| **SynthCCD: CAD Incident Generation**                 | Synthetic 9-1-1 incidents with full lifecycle timestamps, realistic addresses, agency/priority distributions      | CSV/Parquet/JSON + data dictionary + QC report             | 1–5 days  | S–M    |
+| **SynthCCD: Call Volume Generation**                  | Hourly 911/non-emergency/abandoned/outbound counts with diurnal/seasonal patterns                                 | Time series (CSV/Parquet) + pattern config                 | 1–2 days  | S      |
+| **SynthGIS: Synthetic Geography**                     | NENA-compliant road network, parcels, address points, boundaries, 3D buildings                                    | GeoPackage, Shapefile, GraphML, PostGIS SQL                | 2–10 days | M–L    |
+| **Integrated PSAP Dataset**                           | Linked geography + incidents + call volumes for a simulated jurisdiction                                          | Complete dataset bundle + integration guide                | 1–2 weeks | L      |
+| **Dispatch Simulation Scenarios**                     | Staffing experiments, policy tests, equity analysis on synthetic workloads                                        | Experiment results, statistical comparison, visualizations | 2–4 weeks | L–XL   |
+| **SynthEIDO: Synthetic Emergency Incident Data Object | NENA-compliant Emergency Incident Data Objects to use for testing communications, processing, and display of data | Valid, standards-compliant incident data objects           | 4-8 weeks | L-XL   |
 
 ---
 

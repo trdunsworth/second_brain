@@ -10,7 +10,7 @@
 ### Phase 1: Foundations (Weeks 1-4) → A1
 | # | File | Topic | Hours |
 |---|------|-------|-------|
-| 00 | [Overview_and_Roadmap](00_Overview_and_Roadmap.md) | Curriculum map, resources, milestones | 0.5 |
+| 00 | [Overview_and_Roadmap](Languages/Esperanto/00_Overview_and_Roadmap.md) | Curriculum map, resources, milestones | 0.5 |
 | 01 | [Alphabet_and_Pronunciation](01_Alphabet_and_Pronunciation.md) | 28 letters, stress, pure vowels | 1-2 |
 | 02 | [Basic_Sentence_Structure](02_Basic_Sentence_Structure.md) | SVO, -n accusative, free word order | 2-3 |
 | 03 | [Core_Vocabulary_500](03_Core_Vocabulary_500.md) | 500 roots = 80% coverage | 10-15 |

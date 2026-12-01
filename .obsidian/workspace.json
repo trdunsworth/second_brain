@@ -13,12 +13,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-11-30.md",
+                "file": "journal/2026-12-01.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-11-30"
+              "title": "2026-12-01"
+            }
+          },
+          {
+            "id": "b86280cdaca66c01",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Synthetic_Data_Engineering/02_Methodology/Approach.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Approach"
             }
           },
           {
@@ -35,6 +49,20 @@
               "pinned": true,
               "icon": "lucide-file",
               "title": "HOTKEYS"
+            }
+          },
+          {
+            "id": "f8ef5b8f06930b53",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Synthetic_Data_Engineering/04_Project_Templates/Project_Spec_Template.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Project_Spec_Template"
             }
           }
         ]
@@ -253,32 +281,34 @@
   },
   "active": "80270267eeddec14",
   "lastOpenFiles": [
+    "Synthetic_Data_Engineering/04_Project_Templates/Project_Spec_Template.md",
+    "Synthetic_Data_Engineering/03_Tech_Stack/Stack.md",
+    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
+    "journal/2026-12-01.md",
+    "Languages/Conlangs/10_Practice_Exercises.md",
+    "Languages/Conlangs/09_Reference_Grammar.md",
+    "Languages/Conlangs/08_World_Examples_and_Typology.md",
+    "Languages/Conlangs/07_Lexicon_and_Word_Formation.md",
+    "Languages/Conlangs/06_Syntax_and_Word_Order.md",
+    "Languages/Conlangs/05_Morphology_Verb_TMA.md",
+    "Languages/Conlangs/04_Morphology_Pronouns.md",
+    "Languages/Conlangs/03_Morphology_Nouns_and_Adjectives.md",
+    "Languages/Conlangs/02_Orthography_and_Writing.md",
+    "Languages/Conlangs/01_Phonology_and_Phonotactics.md",
+    "Languages/Conlangs/00_Overview_and_Roadmap.md",
+    "Languages/Conlangs/README.md",
+    "Languages/Conlangs",
+    "Julia/01_Environment_Setup.md",
+    "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
+    "Synthetic_Data_Engineering/00_Overview/00_Index.md",
+    "Julia/00_Overview_and_Roadmap.md",
     "HOTKEYS.md",
-    "Languages/Esperanto/00_Overview_and_Roadmap.md",
-    "journal/2026-11-30.md",
-    "Languages/Esperanto/README.md",
-    "Languages/Esperanto/38_Translation_Theory_and_Practice.md",
-    "Languages/Esperanto/37_Poetry_and_Wordplay.md",
-    "Languages/Esperanto/36_Speaking_Fluency_Drills.md",
-    "Languages/Esperanto/35_Writing_Essays_and_Articles.md",
-    "Languages/Esperanto/34_Listening_Native_Speech.md",
-    "Languages/Esperanto/33_Reading_Original_Literature.md",
-    "Languages/Esperanto/32_Connectors_and_Discourse_Markers.md",
-    "Languages/Esperanto/31_Conditional_Reasoning.md",
-    "Languages/Esperanto/30_Passive_Voice_Alternatives.md",
-    "Languages/Esperanto/29_Advanced_Correlative_Usage.md",
-    "Languages/Esperanto/28_Stylistics_and_Register.md",
-    "Languages/Esperanto/27_Word_Building_Workshop.md",
-    "Languages/Esperanto/26_Idioms_and_Fixed_Expressions.md",
-    "Languages/Esperanto/25_Specialized_Vocabulary_Thematic.md",
-    "Languages/Esperanto/24_Negation.md",
-    "Languages/Esperanto/23_Comparatives_and_Superlatives.md",
-    "Languages/Esperanto/22_Adverbs_and_Adverbial_Phrases.md",
-    "Languages/Esperanto/21_Advanced_Prepositions.md",
-    "Languages/Esperanto/20_Word_Order_and_Emphasis.md",
-    "Languages/Esperanto/19_Indirect_Speech.md",
-    "Languages/Esperanto/18_Relative_Clauses.md",
-    "Languages/Esperanto/17_Subordinate_Clauses.md",
+    "Julia/40_Causal_Inference.md",
+    "Julia/39_Scalable_Bayes.md",
+    "Julia/38_UQ.md",
+    "Julia/37_Optimization.md",
+    "Julia/36_Differential_Equations.md",
+    "Julia",
     "Languages/Esperanto",
     "Synthetic_Data/SynthGIS/update_pipeline2.py",
     "Synthetic_Data/SynthGIS/update_pipeline.py",
@@ -287,8 +317,6 @@
     "Synthetic_Data_Engineering/08_Tools_Platforms",
     "Synthetic_Data_Engineering/07_Pricing",
     "Synthetic_Data_Engineering/06_Case_Studies",
-    "Synthetic_Data_Engineering/05_Client_Engagement",
-    "Synthetic_Data_Engineering/04_Project_Templates",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image8.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image6.jpg",

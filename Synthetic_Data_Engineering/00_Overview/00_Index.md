@@ -115,12 +115,12 @@ Synthetic_Data_Engineering/
 
 ## 📞 Contact & Escalation
 
-| Role | Person | Channel |
-|------|--------|---------|
-| Technical Lead | Dr. Tony Dunsworth | Signal / Direct |
-| Project Management | TBD | — |
-| Legal/Compliance | External Counsel | — |
-| Infrastructure | TBD | — |
+| Role               | Person             | Channel         |
+| ------------------ | ------------------ | --------------- |
+| Technical Lead     | Dr. Tony Dunsworth | Signal / Direct |
+| Project Management | Dr. Tony Dunsworth | Direct          |
+| Legal/Compliance   | External Counsel   | —               |
+| Infrastructure     | TBD                | —               |
 
 ---
 
