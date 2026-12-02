@@ -151,22 +151,22 @@ uv run synthgis nena-report --schema config/nena_schema_v3.yaml --output docs/ne
 
 ## 🎯 Next Development Milestones
 
-| Milestone | Task | Status |
-|-----------|------|--------|
-| **M1** | Config + CRS + Seeding + Boundaries | ✅ Done |
-| **M2** | Street Network (arterial→collector→local) | ✅ Done |
-| **M3** | Address Ranges (CLDXF) + Naming | ✅ Done |
-| **M4** | Block Parcelization + Tessellation | ✅ Done |
-| **M5** | Building Footprints + SSAP (full CLDXF) | ✅ Done |
-| **M6** | Operational Layers (stations, zones, run cards) | ✅ Done |
-| **M7** | Routing Graph + Travel-Time + pgRouting | ✅ Done |
-| **M8** | PostGIS Validation + QC SQL Suite | ✅ Done |
-| **M9** | GeoPackage Export + Metadata + SynthCCD Integration | ✅ Done |
-| **M10** | Documentation + Notebooks + CI/CD | 🔄 In Progress |
-| **M11** | **3D Buildings (NENA-REQ-003.1)** | 🟡 Scaffolding Done |
-| **M12** | **Routing API (FastAPI)** | 🟡 Scaffolding Done |
-| **M13** | **LoST Protocol (RFC 5222)** | 🟡 Scaffolding Done |
-| **M14** | **SynthCCD Integration** | 🟡 Exploration Done |
+| Milestone | Task                                                | Status              |
+| --------- | --------------------------------------------------- | ------------------- |
+| **M1**    | Config + CRS + Seeding + Boundaries                 | ✅ Done              |
+| **M2**    | Street Network (arterial→collector→local)           | ✅ Done              |
+| **M3**    | Address Ranges (CLDXF) + Naming                     | ✅ Done              |
+| **M4**    | Block Parcelization + Tessellation                  | ✅ Done              |
+| **M5**    | Building Footprints + SSAP (full CLDXF)             | ✅ Done              |
+| **M6**    | Operational Layers (stations, zones, run cards)     | ✅ Done              |
+| **M7**    | Routing Graph + Travel-Time + pgRouting             | ✅ Done              |
+| **M8**    | PostGIS Validation + QC SQL Suite                   | ✅ Done              |
+| **M9**    | GeoPackage Export + Metadata + SynthCCD Integration | ✅ Done              |
+| **M10**   | Documentation + Notebooks + CI/CD                   | 🔄 In Progress      |
+| **M11**   | **3D Buildings (NENA-REQ-003.1)**                   | 🟡 Scaffolding Done |
+| **M12**   | **Routing API (FastAPI)**                           | 🟡 Scaffolding Done |
+| **M13**   | **LoST Protocol (RFC 5222)**                        | 🟡 Scaffolding Done |
+| **M14**   | **SynthCCD Integration**                            | 🟡 Exploration Done |
 
 ### Remaining Tasks (M10-M14)
 - [ ] Create example notebooks in `notebooks/`
