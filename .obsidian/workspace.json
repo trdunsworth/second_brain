@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-02.md",
+                "file": "journal/2026-12-03.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-02"
+              "title": "2026-12-03"
             }
           },
           {
@@ -254,6 +254,16 @@
   "active": "80270267eeddec14",
   "lastOpenFiles": [
     "HOTKEYS.md",
+    "Frankie/Frankie POC Gaming Project.md",
+    "Frankie/Tree-sitter Grammar.md",
+    "Frankie/README.md",
+    "Frankie/Book Review.md",
+    "Frankie/Frankie Language.md",
+    "journal/2026-12-03.md",
+    "Synthetic_Data/SynthGIS/synthetic_town_nena_ng9_1_1_blueprint.md",
+    "Synthetic_Data/SynthGIS/EXTENDING.md",
+    "National University Credentials.md",
+    "journal/2026-12-02.md",
     "duckdb-lab/data/tmp_combined.parquet",
     "duckdb-lab/data/combined.parquet",
     "duckdb-lab/scripts/render_monthly.sh",
@@ -268,13 +278,10 @@
     "duckdb-lab/duckdb_reporting_quarto_typst.md",
     "duckdb-lab/duckdb_20_advanced.md",
     "Synthetic_Data/SynthGIS/TODO.md",
-    "journal/2026-12-02.md",
     "journal/2026-12-01.md",
     "Synthetic_Data/SynthGIS/SynthGIS Staring Point.md",
-    "Synthetic_Data/SynthGIS/synthetic_town_nena_ng9_1_1_blueprint.md",
     "Synthetic_Data/SynthGIS/LIBRARY_EVALUATION.md",
     "Synthetic_Data/SynthGIS/README.md",
-    "National University Credentials.md",
     "Synthetic_Data_Engineering/04_Project_Templates/Project_Spec_Template.md",
     "Synthetic_Data_Engineering/02_Methodology/Approach.md",
     "Synthetic_Data_Engineering/03_Tech_Stack/Stack.md",
@@ -282,12 +289,6 @@
     "Languages/Conlangs/09_Reference_Grammar.md",
     "Languages/Conlangs/08_World_Examples_and_Typology.md",
     "Languages/Conlangs/07_Lexicon_and_Word_Formation.md",
-    "Languages/Conlangs/06_Syntax_and_Word_Order.md",
-    "Languages/Conlangs/05_Morphology_Verb_TMA.md",
-    "Languages/Conlangs/04_Morphology_Pronouns.md",
-    "Languages/Conlangs/03_Morphology_Nouns_and_Adjectives.md",
-    "Languages/Conlangs/02_Orthography_and_Writing.md",
-    "Languages/Conlangs/01_Phonology_and_Phonotactics.md",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image8.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image6.jpg",
