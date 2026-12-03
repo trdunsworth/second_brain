@@ -1,0 +1,39 @@
+# /etc/systemd/system/weekly-report.service
+# Weekly DuckDB + Quarto Report Generation Service
+# Install: sudo cp scripts/weekly-report.service /etc/systemd/system/
+# Enable: sudo systemctl daemon-reload && sudo systemctl enable --now weekly-report.timer
+
+[Unit]
+Description=Weekly DuckDB Quarto Report Generation
+Documentation=https://github.com/your-org/duckdb-lab
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=analyst
+Group=analyst
+WorkingDirectory=/opt/duckdb-lab
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/opt/conda/bin
+Environment=HOME=/home/analyst
+Environment=QUARTO_DAEMON=true
+
+# Resource limits (adjust for your data size)
+MemoryLimit=4G
+CPUQuota=200%
+TimeoutStartSec=30min
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=weekly-report
+
+# Execution
+ExecStart=/opt/duckdb-lab/scripts/render_weekly.sh
+ExecStartPost=/opt/duckdb-lab/scripts/notify.sh success
+
+# Restart policy (oneshot doesn't restart, but timer handles schedule)
+# SuccessExitStatus=0
+
+[Install]
+WantedBy=multi-user.target

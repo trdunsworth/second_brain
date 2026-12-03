@@ -1,0 +1,60 @@
+project:
+  type: website
+  output-dir: reports/_site
+  render:
+    - "reports/weekly.qmd"
+    - "reports/monthly.qmd"
+    - "reports/forecast_bakeoff.qmd"
+    - "reports/anomaly_detection.qmd"
+    - "reports/dashboard.qmd"
+
+execute:
+  engine: knitr
+  daemon: true
+  echo: false
+  warning: false
+  message: false
+  freeze: false  # always re-run for parameterized reports
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+    html-math-method: mathjax
+  typst:
+    toc: true
+    number-sections: true
+    pdf-standard: ["a-2b", "ua-1"]
+    margin: 1in
+    papersize: letter
+    fontsize: 11pt
+    lineheight: 1.5
+    keep-typ: true
+    template: reports/templates/report.typ
+  docx:
+    toc: true
+    number-sections: true
+  revealjs:
+    theme: simple
+    transition: slide
+    slide-number: true
+    chalkboard: true
+    menu: true
+
+# Brand configuration (applies to all formats)
+brand: reports/templates/brand.yml
+
+# Language settings
+lang: en
+date-format: "long"
+
+# Citation (if needed)
+# bibliography: references.bib
+# csl: apa.csl
+
+# Metadata for all outputs
+metadata-files: []

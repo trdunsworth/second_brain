@@ -1,0 +1,307 @@
+# .github/workflows/weekly-report.yml
+# GitHub Actions workflow for scheduled weekly report rendering
+# Triggers: Monday 6 AM UTC (cron), manual dispatch with parameters
+
+name: Weekly Operations Pack
+
+on:
+  schedule:
+    # Every Monday at 6:00 AM UTC (covers Sunday night US time)
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      week_num:
+        description: 'ISO week number (1-53)'
+        required: false
+        type: string
+      year:
+        description: 'Year (YYYY)'
+        required: false
+        type: string
+      region:
+        description: 'Region filter (All, North, South, East, West, Central)'
+        required: false
+        type: choice
+        options: [All, North, South, East, West, Central]
+        default: 'All'
+      shift:
+        description: 'Shift filter (All, Day, Swing, Night)'
+        required: false
+        type: choice
+        options: [All, Day, Swing, Night]
+        default: 'All'
+      format:
+        description: 'Output format'
+        required: false
+        type: choice
+        options: [typst, html, docx, all]
+        default: 'typst'
+
+env:
+  LAB_DIR: duckdb-lab
+  PYTHON_VERSION: '3.12'
+  R_VERSION: '4.4'
+  QUARTO_VERSION: '1.11.9'
+  DUCKDB_VERSION: '2.0.1'
+
+jobs:
+  render-weekly:
+    name: Render Weekly Reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    # Use rocker/verse for R + Python + Quarto + TeX + Pandoc
+    container:
+      image: rocker/verse:4.4
+      options: --user root
+
+    steps:
+      # --- Checkout ---
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # needed for git history if any
+
+      # --- System Dependencies ---
+      - name: Install system dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq \
+            curl \
+            unzip \
+            wget \
+            ca-certificates \
+            fonts-dejavu-core \
+            fonts-liberation2 \
+            fontconfig \
+            2>/dev/null | tail -5
+
+      # --- DuckDB CLI ---
+      - name: Install DuckDB CLI ${{ env.DUCKDB_VERSION }}
+        run: |
+          DUCKDB_URL="https://github.com/duckdb/duckdb/releases/download/v${{ env.DUCKDB_VERSION }}/duckdb_cli-linux-amd64.zip"
+          curl -L -o /tmp/duckdb.zip "${DUCKDB_URL}"
+          unzip -o /tmp/duckdb.zip -d /usr/local/bin/
+          chmod +x /usr/local/bin/duckdb
+          duckdb -version
+
+      # --- Quarto CLI ---
+      - name: Install Quarto CLI ${{ env.QUARTO_VERSION }}
+        run: |
+          pip install --no-cache-dir "quarto-cli==${{ env.QUARTO_VERSION }}"
+          quarto --version
+
+      # --- R Packages (ggsql, duckdb, DBI) ---
+      - name: Install R packages
+        run: |
+          R -q -e "
+            install.packages('pak', repos = 'https://cloud.r-project.org')
+            pak::pak(c('duckdb', 'DBI', 'ggsql'), ask = FALSE)
+          "
+
+      # --- Python Packages ---
+      - name: Install Python packages
+        run: |
+          pip install --no-cache-dir \
+            duckdb==${{ env.DUCKDB_VERSION }} \
+            pandas \
+            numpy \
+            statsmodels \
+            scikit-learn \
+            matplotlib \
+            plotly
+
+      # --- Cache DuckDB Extensions ---
+      - name: Cache DuckDB extensions
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.duckdb/extensions
+            /root/.duckdb/extensions
+          key: duckdb-ext-${{ runner.os }}-${{ env.DUCKDB_VERSION }}-${{ hashFiles('duckdb-lab/pins.txt') }}
+          restore-keys: |
+            duckdb-ext-${{ runner.os }}-${{ env.DUCKDB_VERSION }}-
+
+      # --- Rebuild Warehouse ---
+      - name: Rebuild analytics warehouse
+        working-directory: ${{ env.LAB_DIR }}
+        run: |
+          python run_lab.py
+
+      # --- Determine Week/Year ---
+      - name: Compute week/year
+        id: datetime
+        run: |
+          if [[ -n "${{ github.event.inputs.week_num }}" ]]; then
+            WEEK="${{ github.event.inputs.week_num }}"
+            YEAR="${{ github.event.inputs.year }}"
+          else
+            # Default to last completed week (Monday 6 AM = last week done)
+            WEEK=$(date -d "last monday" +%V)
+            YEAR=$(date -d "last monday" +%Y)
+          fi
+          echo "week=${WEEK}" >> $GITHUB_OUTPUT
+          echo "year=${YEAR}" >> $GITHUB_OUTPUT
+          echo "Week: ${WEEK}, Year: ${YEAR}"
+
+      # --- Render Reports ---
+      - name: Render weekly reports
+        id: render
+        working-directory: ${{ env.LAB_DIR }}
+        env:
+          WEEK_NUM: ${{ steps.datetime.outputs.week }}
+          YEAR: ${{ steps.datetime.outputs.year }}
+          REGION: ${{ github.event.inputs.region || 'All' }}
+          SHIFT: ${{ github.event.inputs.shift || 'All' }}
+          FORMAT: ${{ github.event.inputs.format || 'typst' }}
+        run: |
+          chmod +x scripts/render_weekly.sh
+          # Override regions if specific region requested
+          if [[ "${REGION}" != "All" ]]; then
+            export REGIONS=("${REGION}")
+          fi
+          if [[ "${SHIFT}" != "All" ]]; then
+            export SHIFTS=("${SHIFT}")
+          fi
+          if [[ "${FORMAT}" == "all" ]]; then
+            export FORMATS=("typst" "html" "docx")
+          elif [[ "${FORMAT}" != "typst" ]]; then
+            export FORMATS=("${FORMAT}")
+          fi
+          ./scripts/render_weekly.sh "${WEEK_NUM}" "${YEAR}"
+
+      # --- Upload Artifacts ---
+      - name: Upload weekly reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-reports-w${{ steps.datetime.outputs.week }}-${{ steps.datetime.outputs.year }}
+          path: ${{ env.LAB_DIR }}/reports/output/weekly_${{ steps.datetime.outputs.year }}_w${{ steps.datetime.outputs.week }}/
+          retention-days: 30
+          compression-level: 6
+
+      # --- Deploy to GitHub Pages (optional) ---
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ env.LAB_DIR }}/reports/output/weekly_${{ steps.datetime.outputs.year }}_w${{ steps.datetime.outputs.week }}
+          destination_dir: weekly/w${{ steps.datetime.outputs.week }}
+          keep_files: true
+
+      # --- Notification (Slack/Email) ---
+      - name: Notify on failure
+        if: failure()
+        uses: slackapi/slack-github-action@v1.25
+        with:
+          payload: |
+            {
+              "text": "❌ Weekly report render failed",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Weekly Report Render Failed*\nRepository: ${{ github.repository }}\nRun: ${{ github.run_id }}\nWeek: ${{ steps.datetime.outputs.week }}, Year: ${{ steps.datetime.outputs.year }}"
+                  }
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Logs>"
+                  }
+                }
+              ]
+            }
+          slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+        continue-on-error: true
+
+      - name: Notify on success
+        if: success() && github.event_name == 'schedule'
+        uses: slackapi/slack-github-action@v1.25
+        with:
+          payload: |
+            {
+              "text": "✅ Weekly reports ready",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Weekly Operations Pack Ready*\nWeek: ${{ steps.datetime.outputs.week }}, Year: ${{ steps.datetime.outputs.year }}\nArtifacts: Available in GitHub Actions"
+                  }
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>"
+                  }
+                }
+              ]
+            }
+          slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+        continue-on-error: true
+
+  # --- Monthly Rollup (runs 1st of month) ---
+  render-monthly:
+    name: Render Monthly Rollup
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: github.event_name == 'schedule' && github.event.schedule == '0 6 1 * *'  # 1st of month
+    # Or use separate workflow with cron: '0 6 1 * *'
+
+    container:
+      image: rocker/verse:4.4
+      options: --user root
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install DuckDB CLI
+        run: |
+          curl -L -o /tmp/duckdb.zip "https://github.com/duckdb/duckdb/releases/download/v${{ env.DUCKDB_VERSION }}/duckdb_cli-linux-amd64.zip"
+          unzip -o /tmp/duckdb.zip -d /usr/local/bin/
+          chmod +x /usr/local/bin/duckdb
+
+      - name: Install Quarto
+        run: pip install --no-cache-dir "quarto-cli==${{ env.QUARTO_VERSION }}"
+
+      - name: Install R packages
+        run: |
+          R -q -e "pak::pak(c('duckdb','DBI','ggsql'), ask=FALSE)"
+
+      - name: Install Python packages
+        run: |
+          pip install --no-cache-dir duckdb==${{ env.DUCKDB_VERSION }} pandas numpy statsmodels scikit-learn matplotlib
+
+      - name: Compute month/year
+        id: datetime
+        run: |
+          MONTH=$(date -d "last month" +%m)
+          YEAR=$(date -d "last month" +%Y)
+          echo "month=${MONTH}" >> $GITHUB_OUTPUT
+          echo "year=${YEAR}" >> $GITHUB_OUTPUT
+
+      - name: Rebuild warehouse
+        working-directory: ${{ env.LAB_DIR }}
+        run: python run_lab.py
+
+      - name: Render monthly report
+        working-directory: ${{ env.LAB_DIR }}
+        run: |
+          quarto render reports/monthly.qmd \
+            -P "month:${{ steps.datetime.outputs.month }}" \
+            -P "year:${{ steps.datetime.outputs.year }}" \
+            --to typst \
+            --output "reports/output/monthly_${{ steps.datetime.outputs.year }}_${{ steps.datetime.outputs.month }}.pdf" \
+            --execute-daemon-restart
+
+      - name: Upload monthly report
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-report-${{ steps.datetime.outputs.year }}-${{ steps.datetime.outputs.month }}
+          path: ${{ env.LAB_DIR }}/reports/output/monthly_${{ steps.datetime.outputs.year }}_${{ steps.datetime.outputs.month }}.pdf
+          retention-days: 90

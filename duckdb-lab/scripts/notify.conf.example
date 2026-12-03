@@ -1,0 +1,14 @@
+# notify.conf — Notification configuration for weekly reports
+# Copy to notify.conf and fill in your values
+# DO NOT commit notify.conf with real secrets!
+
+# Slack Incoming Webhook URL
+# Create at: https://api.slack.com/messaging/webhooks
+# SLACK_WEBHOOK_URL="https://hooks.slack.com/services/XXX/YYY/ZZZ"
+
+# Email recipients (comma-separated)
+# Requires msmtp configured: https://marlam.de/msmtp/
+# EMAIL_RECIPIENTS="analyst@example.com,manager@example.com"
+
+# Optional: Custom output directory (defaults to reports/output/weekly_YYYY_wWW)
+# CUSTOM_OUTPUT_DIR="/var/www/reports/weekly"

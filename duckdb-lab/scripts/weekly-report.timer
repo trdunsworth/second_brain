@@ -1,0 +1,19 @@
+# /etc/systemd/system/weekly-report.timer
+# Timer for weekly report generation
+# Runs every Monday at 6:00 AM local time
+
+[Unit]
+Description=Weekly DuckDB Quarto Report Timer
+Requires=weekly-report.service
+
+[Timer]
+# Monday 6:00 AM (adjust timezone via systemctl --user set-environment TZ=America/New_York)
+OnCalendar=Mon *-*-* 06:00:00
+Persistent=true
+RandomizedDelaySec=15min
+
+# Accuracy
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

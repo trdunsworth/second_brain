@@ -1,0 +1,51 @@
+# Version pins for duckdb-lab reproducibility
+# Update when intentionally upgrading; record date + reason
+
+# Core
+duckdb=2.0.1
+duckdb_release_date=2026-11-20
+duckdb_codename=Cinnamon Teal (Cyanoptera)
+
+# Extensions (core)
+spatial=2.0.1
+vss=2.0.1
+sirius=2.0.1
+iceberg=2.0.1
+delta=2.0.1
+fts=2.0.1
+excel=2.0.1
+postgres=2.0.1
+httpfs=2.0.1
+json=2.0.1
+parquet=builtin
+
+# Community extensions (pinned to specific commits/tags)
+# cache_httpfs: persistent S3 cache
+# query_condition_cache: predicate cache
+# lance_conversion: Lance format export
+# h3: hexagonal geospatial indexing
+# duckpgq: graph algorithms (PGQ)
+# anofx_forecast: forecasting in SQL
+# anofx_statistics: statistical tests in SQL
+
+# Visualization
+ggsql=0.3.0
+ggsql_writer=vegalite  # or ggplot2
+ggsql_release_date=2026-06
+
+# Reporting
+quarto=1.11.9
+typst=0.13.0
+typst_release_date=2026-11
+
+# Languages
+python=3.12
+r=4.4
+julia=1.10
+
+# CLI tools
+duckdb_cli=2.0.1
+verapdf=1.26.0  # for PDF/A validation (optional)
+
+# Pinned: 2026-12-02 — initial 2.0.1 lab setup
+# Next review: 2027-01-02 or when DuckDB 2.0.2 releases
