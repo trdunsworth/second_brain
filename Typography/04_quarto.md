@@ -99,7 +99,7 @@ quarto publish gh doc.qmd
 - **[Quarto GitHub](https://github.com/quarto-dev/quarto-cli)** - Source and contributions
 - **[Quarto Discuss](https://discuss.quarto.org)** - Community forum
 - **[Quarto Examples](://github/quarto-examples)** - Ready examples
-- **[awesome-quarto](https://github.com/quarto-dev/awesome-quarto)** - Curated list
+- **[awesome-quarto]([https://github.com/quarto-dev/awesome-quarto](https://github.com/mcanouil/awesome-quarto))** - Curated list
 - **[Quarto Blog](https://quarto.org/blog)** - Updates and tutorials
 - **[Quarto School](https://quarto.school)** - Video courses
 - **[Quarto VS Code Extension](https://marketplace.visualstudio.com/items?search=quarto)** - Editor support
