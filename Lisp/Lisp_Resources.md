@@ -49,7 +49,9 @@ The scicloj community maintains the "pandas/NumPy/Seaborn" layer for Clojure.
 | [oz](https://github.com/metasoarous/oz) | Vega-Lite/Vega rendering + notebook workflow (`oz/view!`) |
 | [clay](https://github.com/scicloj/clay) | Literate-programming reports from Clojure → HTML/Markdown (fits this vault) |
 | [fastmath](https://github.com/clojure2d/fastmath) | Numerics, stats, distributions, random — the scipy-ish layer |
-| [scicloj.ml](https://github.com/scicloj/scicloj.ml) | Traditional ML pipelines (classification/regression/clustering) |
+| [scicloj.ml](https://github.com/scicloj/scicloj.ml) | Traditional ML pipelines (classification/regression/clustering) — recipes in [[Lisp_ML_Snippets]] |
+| [Axon](https://github.com/axoni/axn) | Modern neural nets, ONNX export, GPU via neanderthal — recipes in [[Lisp_ML_Snippets]] |
+| [Cortex](https://github.com/originrose/cortex) | Pure Clojure neural nets (older, stable) — recipes in [[Lisp_ML_Snippets]] |
 | [kindly](https://github.com/scicloj/kindly) | The visualization-annotation convention under Clay/Hanami |
 | [scicloj community](https://scicloj.github.io/docs/community/clj-data-scrapbook/) | Docs portal → **Zulip chat** (the main scicloj room) |
 
@@ -125,6 +127,11 @@ scicloj-specific: the **Clojure Zulip** has a `#data-science`/scicloj stream —
 | nvlime | [monakoos/nvlime](https://github.com/monakoos/nvlime) |
 | vim-sexp | [guns/vim-sexp](https://github.com/guns/vim-sexp) + [tpope mappings](https://github.com/tpope/vim-sexp-mappings-for-regular-people) |
 | vim-iced → Elin | vim-iced **archived Feb 2025** — successor: [liquidz/elin](https://github.com/liquidz/elin) (docs: [liquidz.github.io/elin](https://liquidz.github.io/elin/)) — still alpha |
+| **tools.build** | [clojure/tools.build](https://github.com/clojure/tools.build) — build orchestration, uberjar, native-image |
+| **GraalVM native-image** | [Reference manual](https://www.graalvm.org/latest/reference-manual/native-image/) |
+| **ASDF** | [Building systems](https://common-lisp.net/project/asdf/asdf.html#Building) |
+| **FiveAM / Prove / Parachute** | See [[Lisp_Testing.md]] |
+| **cloverage / sb-cover** | Coverage tools — see [[Lisp_Testing.md]] |
 
 ## Status
 

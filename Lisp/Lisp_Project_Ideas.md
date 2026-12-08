@@ -14,7 +14,7 @@ tags:
 # Lisp Project Ideas — What to Build Next
 
 > Goal: concrete builds, ordered by cost, each one **grounded in assets this vault already has** (real CSVs, SQL notes, simulation notes, editor/tmux muscle). Pick one the day the smoke tests in [[Lisp_Installation]] pass — momentum beats curriculum.
-> Related: [[Lisp_Data_Science_Snippets]] (the recipes each idea reuses), [[Clojure_Tutorial]] §9 (learning plan this feeds), [[Lisp_Editor_Integrations]] (wire the editor around the chosen build), [[duckdb_notes]] (the SQL baseline to port)
+> Related: [[Lisp_Data_Science_Snippets]] (the recipes each idea reuses), [[Lisp_ML_Snippets]] (modeling recipes), [[Lisp_Testing.md]] (test patterns for each build), [[Lisp_Deployment.md]] (ship it), [[Clojure_Tutorial]] §9 (learning plan this feeds), [[Lisp_Editor_Integrations]] (wire the editor around the chosen build), [[duckdb_notes]] (the SQL baseline to port)
 
 ## How to use this note
 
@@ -39,6 +39,7 @@ tags:
 - [ ] **Time Series EDA, Clojure edition.** The seasonality/rolling-window analysis pattern from `duckdb_notes` window functions → `dfn/cum-sum`, group-by-hour, maybe `:downup` missing-fill ([[Lisp_Data_Science_Snippets]] §6). Rolling windows are a nice `loop`/`partition` exercise.
 - [ ] **Statistical_Modeling simulation → Clojure.** Queueing or call-volume model in `Statistical_Modeling` → a `defn` + `reducer`/`loop` in Clojure. Immutable state makes the simulation pleasantly boring. Add `fastmath` distributions when you need randomness properly.
 - [ ] **A ggplot2 chart → Vega-Lite.** Recreate one figure from `Visualizations` / `04_ggplot2` using Hanami/Oz ([[Lisp_Data_Science_Snippets]] §9). You'll learn the grammar-of-graphics mapping faster by *translating* than by reading.
+- [ ] **ML baseline on vault data.** Pick a CSV with a clear target (e.g., `hourly_export.csv` → predict `calls`), run the full pipeline: `tc/dataset` → `prep/train-test-split` → `clf/random-forest` → `eval/classification-report` ([[Lisp_ML_Snippets]] §2–§3). Compare to a SQL heuristic baseline.
 
 ## Tier 3 — small tools worth keeping
 
@@ -47,6 +48,8 @@ tags:
 - [ ] **Report generator with Clay.** A literate `.clj` that loads a dataset, computes a few stats, and **renders Markdown straight into this vault** (Clay's output modes; see [[Lisp_Resources]] §2). This is the "notebooks that live in Obsidian" payoff — pairs with [[Obsidian_CLI]] for filing.
 - [ ] **REPL command palette.** A `tmux` script + `send-keys` wrapper: select form → send to REPL pane → capture output (the §7 pattern of [[Lisp_Editor_Integrations]] productized).
 - [ ] **Quicklisp project skeleton generator.** Tiny script: name → `.asd`, `src/`, `tests/`, `README` — so CL projects start in 10 seconds.
+- [ ] **Model registry CLI.** `ml-model train <csv> <target> --algo rf --out models/rf.edn`, `ml-model predict <model> <csv> --out preds.csv`. Wraps [[Lisp_ML_Snippets]] §3 + §6 into a reusable tool.
+- [ ] **Experiment tracker (local).** Append-only `experiments.log` with git SHA, params, metrics (see [[Lisp_ML_Snippets]] §8). Query with `tc/dataset` for leaderboard.
 
 ## Tier 4 — stretch
 
@@ -56,6 +59,10 @@ tags:
 - [ ] **CL condition-system spike.** Build a data loader that *signals* a recoverable error on bad rows and offers a restart (`skip-row` / `use-default` / `abort`) — the interactive-recovery workflow no other language has.
 - [ ] **Oz notebook → static site.** A multi-plot analysis rendered with Oz export into HTML, filed in the vault (or later: Quarto shell around generated Markdown — [[quarto_notes]]).
 - [ ] **Give back.** Fix a doc typo in tablecloth/scicloj, or write one cookbook entry for [[Lisp_Resources]] §2 — the community's docs are good precisely because readers patch them.
+- [ ] **Test harness for vault pipelines.** Property-based tests for every CSV transform in `duckdb-lab` using `test.check` / `cl-quickcheck` ([[Lisp_Testing.md]] §3). Generators that match real data distributions.
+- [ ] **CI/CD pipeline for Lisp projects.** GitHub Actions workflow that: tests → builds uberjar + native binary → Docker multi-arch → deploys to staging K8s ([[Lisp_Deployment.md]] §9). Template it for reuse.
+- [ ] **Native CLI distribution.** Take the `vault-profile` CLI (Tier 3), build GraalVM native + SBCL binary, package as `.tar.gz` + `.deb` + `.rpm`, publish to GitHub Releases.
+- [ ] **Observability stack.** Add Prometheus metrics + structured logging + health endpoints to a deployed service ([[Lisp_Deployment.md]] §11–12), wire to Grafana.
 
 ## Selection guide
 

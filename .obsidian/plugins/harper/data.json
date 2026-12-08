@@ -1,5 +1,5 @@
 {
-  "ignoredLints": "{\"context_hashes\":[14727592626367643573,14101087202311935777,12775583821961218711,10070594968062107922]}",
+  "ignoredLints": "{\"context_hashes\":[14101087202311935777,14727592626367643573,12775583821961218711,10070594968062107922]}",
   "useWebWorker": true,
   "lintSettings": {
     "ACoupleMore": null,
@@ -945,6 +945,7 @@
     "centre's",
     "ectopic",
     "effecient",
+    "haemorrhoids",
     "i3",
     "iNet",
     "modularized",

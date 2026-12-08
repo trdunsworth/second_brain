@@ -14,7 +14,7 @@ tags:
 # Lisp Data-Science Snippets
 
 > Goal: copy-paste recipes that are **verified against current library docs** (tablecloth 8.024, Lisp-Stat, Racket `data-frame`). Companion to the guided walkthrough in [[Clojure_Tutorial]] §6; keep [[Clojure_Cheatsheet]] §5 open too.
-> Related: [[Lisp_Installation]] (REPLs must be running), [[duckdb_notes]] (the SQL versions of these same questions), `duckdb-lab/data/` files (`hourly_export.csv`, `eda_numeric_export.csv`), [[Lisp_Resources]] (library docs)
+> Related: [[Lisp_Installation]] (REPLs must be running), [[duckdb_notes]] (the SQL versions of these same questions), `duckdb-lab/data/` files (`hourly_export.csv`, `eda_numeric_export.csv`), [[Lisp_Resources]] (library docs), [[Lisp_ML_Snippets]] (modeling: classification, regression, clustering, neural nets), [[Lisp_Testing.md]] (property-based tests for pipelines), [[Lisp_Deployment.md]] (ship the pipeline)
 
 ## How to use this note
 

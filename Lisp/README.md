@@ -1,84 +1,135 @@
----
-type: index
-topic: Lisp folder index — Lisp dialects for data science (install, tutorials, snippets, editors, resources)
-date: 2026-09-30
-status: active
-tags:
-  - moc
-  - data-science
-  - clojure
-  - lisp
----
+# Lisp Learning Path
 
-# Lisp — Index
+A comprehensive series of notes for learning Common Lisp from installation to advanced programming.
 
-> Goal: the map for this folder. **Start at [[Lisp_Installation]]** to get a REPL running, then [[Clojure_Tutorial]] — Clojure is the recommended primary path for data science in Lisp. Everything else is lookup material.
+## 📚 Learning Path
 
-## Start here
+| # | File | Topic | Est. Time |
+|---|------|-------|-----------|
+| 00 | [Overview and Installation](00_Overview_and_Installation.md) | Lisp dialects, SBCL/Quicklisp setup, editor config, first REPL | 1-2 hrs |
+| 01 | [Basics and Syntax](01_Basics_and_Syntax.md) | S-expressions, data types, evaluation model, variables, basic functions, control flow | 3-4 hrs |
+| 02 | [Data Types and Structures](02_Data_Types_and_Structures.md) | Cons cells, lists, vectors, arrays, strings, hash tables, structures, CLOS basics, sequences | 4-5 hrs |
+| 03 | [Functions and Control Flow](03_Functions_and_Control_Flow.md) | Lambda lists, multiple values, closures, higher-order functions, LOOP, error handling, non-local exits | 4-5 hrs |
+| 04 | [Macros and Metaprogramming](04_Macros_and_Metaprogramming.md) | Macro system, backquote, hygiene, code walking, anaphoric macros, reader macros, compile-time computation | 5-6 hrs |
+| 05 | [Advanced CLOS and MOP](05_CLOS_Advanced.md) | Method combinations, Metaobject Protocol, generic function internals, mixins, visitor pattern, AOP | 4-5 hrs |
+| 06 | [Advanced Topics](06_Advanced_Topics.md) | Concurrency, FFI, performance, web, databases, testing, deployment, JSON, logging | 6-8 hrs |
 
-| You want… | Go to |
-|-----------|-------|
-| A REPL running on Fedora or an Intel Mac | [[Lisp_Installation]] ← **the gate** |
-| Learn Lisp for data science, from zero | [[Clojure_Tutorial]] ← **the spine** |
-| A classic / performance-oriented Lisp track | [[Common_Lisp_Tutorial]] |
-| Keys and syntax at a glance | [[Clojure_Cheatsheet]], [[Common_Lisp_Cheatsheet]] |
-| Copy-pasteable data wrangling code | [[Lisp_Data_Science_Snippets]] |
-| Hook it into Emacs / Neovim / Vim / Helix / Kakoune | [[Lisp_Editor_Integrations]] |
-| Awesome lists, books, communities, docs | [[Lisp_Resources]] |
-| Ideas of what to build next | [[Lisp_Project_Ideas]] |
+**Total: ~27-35 hours**
 
-## The notes
+## 🚀 Quick Start
 
-### Setup
-| Note | What it is |
-|------|------------|
-| [[Lisp_Installation]] | Fedora (`dnf`) + Intel Mac (Homebrew 7 / MacPorts) install paths, Quicklisp, Clojure CLI, verify commands, gotchas |
+```bash
+# 1. Install SBCL
+brew install sbcl          # macOS
+sudo apt-get install sbcl  # Ubuntu
 
-### Learn
-| Note | What it is |
-|------|------------|
-| [[Clojure_Tutorial]] | Lisp for data science from zero: shared core → Clojure → tablecloth walkthrough → 4-week learning plan |
-| [[Common_Lisp_Tutorial]] | The classic track: SBCL REPL, `loop`, Quicklisp, Lisp-Stat |
+# 2. Install Quicklisp
+curl -O https://beta.quicklisp.org/quicklisp.lisp
+sbcl --load quicklisp.lisp --eval '(quicklisp-quickstart:install)' --eval '(ql:add-to-init-file)' --quit
 
-### Use & reference
-| Note | What it is |
-|------|------------|
-| [[Clojure_Cheatsheet]] | Clojure syntax + tablecloth one-liners at a glance |
-| [[Common_Lisp_Cheatsheet]] | Common Lisp syntax + Lisp-Stat one-liners at a glance |
-| [[Lisp_Data_Science_Snippets]] | Verified snippets: load, wrangle, group, join, missing data, stats, plots, write |
-| [[Lisp_Editor_Integrations]] | clojure-lsp / cl-lsp, SLIME, CIDER, Conjure, vim-sexp, REPL-in-tmux patterns |
-| [[Lisp_Resources]] | Awesome lists, scicloj stack, books, docs, communities |
-| [[Lisp_Project_Ideas]] | Warmups → port existing vault work → stretch projects |
+# 3. Start REPL
+sbcl
 
-## How they fit together
-
-```
-Lisp_Installation  (REPL up: sbcl / clj / racket)
-  └─ Clojure_Tutorial  ──────────────── the main path
-       ├─ Clojure_Cheatsheet           (keep open while learning)
-       ├─ Lisp_Data_Science_Snippets   (tablecloth/hanami/oz recipes)
-       └─ Common_Lisp_Tutorial         (second dialect: performance/classic)
-            └─ Common_Lisp_Cheatsheet
-  Lisp_Editor_Integrations  (pair with [[Vim_Tutorial]] / [[Neovim_Tutorial]] / [[Emacs_Tutorial]] / [[Helix_Tutorial]] / [[Kakoune_Tutorial]])
-  Lisp_Resources            (docs/books/communities to go deeper)
-  Lisp_Project_Ideas        (what to build — ties to duckdb-lab, ALX, Statistical_Modeling)
+# 4. Load a library
+* (ql:quickload "alexandria")
 ```
 
-## Ideas — what to build next
+## 🛠️ Recommended Editor Setup
 
-Short version (full list in [[Lisp_Project_Ideas]]):
+### VS Code (Easiest)
+1. Install **Alive** extension
+2. `Ctrl+Alt+L` to start REPL
+3. `Ctrl+Enter` to evaluate
 
-1. Re-run the `duckdb-lab` CSVs (`hourly_export.csv`, `eda_numeric_export.csv`) through tablecloth instead of SQL — same answers, new tool.
-2. A tiny CLI that profiles any CSV (`head` / `info` / `shape` / missing counts) in 30 lines of Clojure.
-3. A Clay/Oz report generated straight into this vault from a dataset.
-4. Port one `Statistical_Modeling` simulation (queueing or call volume) to Clojure and benchmark it.
+### Emacs + SLIME (Classic)
+```bash
+# Install
+brew install emacs
+# In SBCL: (ql:quickload "quicklisp-slime-helper")
+# Add to ~/.emacs: (load (expand-file-name "~/quicklisp/slime-helper.el"))
+```
 
-Cross-folder: [[duckdb_notes]] (SQL versions of the same questions), [[julia_notes]] (another REPL-first language), [[quarto_notes]] (report angle), [[Tmux_Tutorial]] (editor + REPL panes).
+### Lem (Native Lisp Editor)
+```lisp
+(ql:quickload "lem")
+(lem:lem)
+```
 
-## Status
+## 📖 Essential Resources
 
-- [x] Folder: 10 notes (9 content + this index), frontmatter verified 2026-09-30
-- [x] Primary path: Clojure (tablecloth / tech.ml.dataset / hanami / oz), Common Lisp (Lisp-Stat) and Racket (data-frame) covered
-- [ ] Fedora install run live — **manual**: §1 of [[Lisp_Installation]]
-- [ ] Intel Mac install run live — **manual**: §2 of [[Lisp_Installation]]
-- [ ] Learning plan Week 1 — see [[Clojure_Tutorial]] §9
+### Reference
+- [Common Lisp HyperSpec](http://www.lispworks.com/documentation/HyperSpec/Front/) — ANSI Standard
+- [CLHS Search](https://lispdoc.com/) — Searchable HyperSpec
+- [Common Lisp Cookbook](https://lispcookbook.github.io/cl-cookbook/) — Practical recipes
+
+### Books (Free Online)
+- [Practical Common Lisp](https://www.gigamonkeys.com/book/) — Peter Seibel
+- [On Lisp](https://www.paulgraham.com/onlisp.html) — Paul Graham (macros)
+- [Let Over Lambda](https://letoverlambda.com/) — Doug Hoyte (advanced macros)
+
+### Libraries Quick Reference
+```lisp
+; Utilities
+(ql:quickload "alexandria")      ; Extensive utilities
+(ql:quickload "serapeum")        ; Modern utilities
+
+; Strings/Regex
+(ql:quickload "str")             ; String manipulation
+(ql:quickload "cl-ppcre")        ; Perl-compatible regex
+
+; Web
+(ql:quickload "hunchentoot")     ; HTTP server
+(ql:quickload "caveman2")        ; Web framework
+(ql:quickload "clack")           ; Middleware
+
+; Database
+(ql:quickload "postmodern")      ; PostgreSQL
+(ql:quickload "cl-redis")        ; Redis
+
+; JSON
+(ql:quickload "jonathan")        ; Fast JSON
+
+; Testing
+(ql:quickload "fiveam")          ; Classic testing
+(ql:quickload "prove")           ; Modern testing
+
+; Concurrency
+(ql:quickload "lparallel")      ; Parallel programming
+(ql:quickload "bordeaux-threads") ; Portable threads
+```
+
+## 🎯 Practice Projects by Level
+
+### Beginner
+- [ ] REPL calculator with history
+- [ ] Todo list (file-based)
+- [ ] Number guessing game
+- [ ] File organizer by extension
+
+### Intermediate
+- [ ] Markdown to HTML converter
+- [ ] REST API with Caveman2 + Postmodern
+- [ ] CLI tool with unix-opts
+- [ ] Web scraper with dexador
+
+### Advanced
+- [ ] Custom DSL for a domain
+- [ ] Actor-based chat server
+- [ ] Compiler for tiny language
+- [ ] GPU-accelerated computation
+
+## 🤝 Community
+
+- **IRC**: `#lisp` on Libera.Chat
+- **Reddit**: r/lisp, r/CommonLisp
+- **Discord**: Common Lisp, Lisp Discord
+- **Mailing Lists**: lisp-lang.org
+- **Planet Lisp**: Blog aggregator
+
+## 📝 Contributing
+
+Found an error? Want to add a topic? PRs welcome!
+
+---
+
+*Happy Lisping! 🎉*
