@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-08.md",
+                "file": "journal/2026-12-09.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-08"
+              "title": "2026-12-09"
             }
           },
           {
@@ -253,9 +253,10 @@
   },
   "active": "80270267eeddec14",
   "lastOpenFiles": [
+    "journal/2026-12-08.md",
+    "journal/2026-12-09.md",
     "HOTKEYS.md",
     "Lisp/00_Overview_and_Installation.md",
-    "journal/2026-12-08.md",
     "journal/2026-12-07.md",
     "Lisp/Lisp_Deployment.md",
     "Lisp/Lisp_Testing.md",
@@ -278,7 +279,6 @@
     "Frankie/Book Review.md",
     "Frankie/Frankie Language.md",
     "Synthetic_Data/SynthGIS/synthetic_town_nena_ng9_1_1_blueprint.md",
-    "Synthetic_Data/SynthGIS/EXTENDING.md",
     "duckdb-lab/data/tmp_combined.parquet",
     "duckdb-lab/data/combined.parquet",
     "duckdb-lab/scripts/render_monthly.sh",
