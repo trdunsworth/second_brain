@@ -48,12 +48,12 @@
 ### 1. Stress: Always Penultimate
 > **Every word is stressed on the second-to-last syllable.**
 
-| Word | Syllables | Stress | IPA |
-|------|-----------|--------|-----|
-| Esperanto | Es-pe-**ran**-to | 3rd | /espeˈranto/ |
-| libro | **li**-bro | 1st | /ˈlibro/ |
-| lernante | ler-**nan**-te | 2nd | /lerˈnante/ |
-| universititato | u-ni-ver-si-**ta**-ti-to | 5th | /universiˈtitato/ |
+| Word           | Syllables                | Stress | IPA               |
+| -------------- | ------------------------ | ------ | ----------------- |
+| Esperanto      | Es-pe-**ran**-to         | 3rd    | /espeˈranto/      |
+| libro          | **li**-bro               | 1st    | /ˈlibro/          |
+| lernante       | ler-**nan**-te           | 2nd    | /lerˈnante/       |
+| universititato | u-ni-ver-si-**ti**-ta-to | 5th    | /universiˈtitato/ |
 
 **Exception:** Monosyllables have no stress distinction (e.g., *la, kaj, mi*)
 
@@ -71,7 +71,7 @@
 **Two vowels together = two syllables:**
 - *aero* = a-e-ro (3 syllables)
 - *boato* = bo-a-to (3 syllables)
-- *Eŭropo* = Eŭ-ro-pa (3 syllables, ŭ = semivowel)
+- *Eŭropo* = Eŭ-ro-po (3 syllables, ŭ = semivowel)
 
 ---
 
