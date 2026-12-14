@@ -1,5 +1,5 @@
 {
-  "ignoredLints": "{\"context_hashes\":[14101087202311935777,14727592626367643573,12775583821961218711,10070594968062107922]}",
+  "ignoredLints": "{\"context_hashes\":[14262828620849099737,14727592626367643573,10070594968062107922,14101087202311935777,12775583821961218711]}",
   "useWebWorker": true,
   "lintSettings": {
     "ACoupleMore": null,
@@ -918,6 +918,7 @@
     "LaTex",
     "Lazyman",
     "Moodle",
+    "MotherDuck",
     "NENA",
     "NG",
     "NITE",
@@ -946,8 +947,10 @@
     "ectopic",
     "effecient",
     "haemorrhoids",
+    "headspace",
     "i3",
     "iNet",
+    "json",
     "modularized",
     "plussed",
     "realised",
