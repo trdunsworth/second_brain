@@ -55,7 +55,7 @@ body {
   --background-table-rows: #f0f3f7;
 
   /* Text */
-  --text-normal: #1a2a35;
+  --text-normal: #2e3a42;
   --text-muted: #4a5f72;
   --text-faint: #6e89a0;
   --text-on-accent: #ffffff;
@@ -65,7 +65,7 @@ body {
   --text-error: #c40000;
   --text-accent: #0077cc;
   --text-accent-hover: #00529e;
-  --text-code: #1a2a35;
+  --text-code: #2e3a42;
 
   /* Interactive */
   --interactive-normal: #e0e8f0;
@@ -215,7 +215,7 @@ body {
 .theme-light .cm-s-obsidian .tok-variable,
 .theme-light .cm-s-obsidian .tok-variable-2,
 .theme-light .cm-s-obsidian .tok-variable-3 {
-  color: #1a2a35;
+  color: #2e3a42;
 }
 
 .theme-light .cm-s-obsidian .tok-type {
@@ -232,7 +232,7 @@ body {
 }
 
 .theme-light .cm-s-obsidian .tok-property {
-  color: #1a2a35;
+  color: #2e3a42;
 }
 
 .theme-light .cm-s-obsidian .tok-keyword {
@@ -285,12 +285,12 @@ body {
 
 .theme-light .cm-s-obsidian .tok-emphasis {
   font-style: italic;
-  color: #1a2a35;
+  color: #2e3a42;
 }
 
 .theme-light .cm-s-obsidian .tok-strong {
   font-weight: 700;
-  color: #1a2a35;
+  color: #2e3a42;
 }
 
 .theme-light .cm-s-obsidian .tok-strikethrough {
@@ -455,12 +455,12 @@ body {
 
 .theme-light .HyperMD-strong {
   font-weight: 700;
-  color: #1a2a35;
+  color: #2e3a42;
 }
 
 .theme-light .HyperMD-em {
   font-style: italic;
-  color: #1a2a35;
+  color: #2e3a42;
 }
 
 .theme-light .HyperMD-strikethrough {
@@ -479,7 +479,7 @@ body {
 }
 
 .theme-light .HyperMD-task-line[data-task] {
-  color: #1a2a35;
+  color: #2e3a42;
 }
 
 .theme-light .HyperMD-code {
@@ -1065,12 +1065,12 @@ textarea::placeholder {
     --background-primary: #ffffff;
     --background-secondary: #f8f9fb;
     --background-tertiary: #ffffff;
-    --text-normal: #1a2a35;
+    --text-normal: #2e3a42;
     --text-faint: #6e89a0;
     --text-muted: #4a5f72;
     --background-modifier-border: #a8bcd0;
     --code-background: #f0f3f7;
-    --code-foreground: #1a2a35;
+    --code-foreground: #2e3a42;
     --code-border: #a8bcd0;
   }
 }

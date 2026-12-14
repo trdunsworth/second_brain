@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-13.md",
+                "file": "journal/2026-12-14.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-13"
+              "title": "2026-12-14"
             }
           },
           {
@@ -253,8 +253,9 @@
   },
   "active": "80270267eeddec14",
   "lastOpenFiles": [
-    "journal/2026-12-12.md",
     "journal/2026-12-13.md",
+    "journal/2026-12-14.md",
+    "journal/2026-12-12.md",
     "journal/2026-12-11.md",
     "HOTKEYS.md",
     "Languages/Conlangs/01_Phonology_and_Phonotactics.md",
@@ -278,7 +279,6 @@
     "journal/2026-12-08.md",
     "Lisp/00_Overview_and_Installation.md",
     "journal/2026-12-07.md",
-    "Lisp/Lisp_Deployment.md",
     "duckdb-lab/data/tmp_combined.parquet",
     "duckdb-lab/data/combined.parquet",
     "duckdb-lab/scripts/render_monthly.sh",
