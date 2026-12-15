@@ -417,3 +417,658 @@ Convention: source (`.qmd`, partials, params) is committed; outputs (`_out/`) ar
 - [ ] Build `quarto-lab/` scaffold next (mirroring `julia-eda-lab/`, `duckdb-lab/`), or prototype inside Reporting Engine first?
 
 *Created 2026-09-25. Update §10 as phases complete; promote working partials from snippets into `quarto-lab/_partials/`.*
+
+---
+
+## 13. Advanced Programming — Core Concepts
+
+This section moves past "render one template" into the programmable surface Quarto exposes: cell-level options, the execution model, custom output formats, Lua filters, programmatic rendering from Python/R/Julia, and project orchestration. Treat Quarto as a build system, not just a document renderer.
+
+### 13.1 Cell-level options (`#|` and YAML)
+
+Every code cell carries an options block. These stack in priority order: document `execute:` → cell `#|` → command-line. Common production options:
+
+| Option | Values | What it controls |
+|--------|--------|------------------|
+| `echo` | true/false | Show source in output |
+| `eval` | true/false | Run the cell at render time |
+| `warning`/`message` | true/false | Surface engine chatter |
+| `cache` | true/false | Store output; skip re-run unless inputs change |
+| `freeze` | true/"auto" | Commit frozen output; skip execution entirely on rebuild |
+| `output` | asis/tex/html/markdown/none | Pass raw text through to the target format |
+| `fig-cap` | string | Figure caption (auto-numbered with `#| label:`) |
+| `label` | string | Anchor for cross-references (`@fig-label`) |
+| `tbl-cap` | string | Table caption |
+| `error` | true/false | Continue render when the cell errors (default false) |
+| `engine` | python/r/julia/observable/stan/… | Override document engine for one cell |
+
+```python
+#| label: fig-volume
+#| fig-cap: "Daily call volume with 95% band"
+#| echo: false
+#| cache: true
+import plotnine as p9
+...
+```
+
+Cross-references resolve at render time and renumber automatically — safe across all 20 audience reports.
+
+### 13.2 The execution model
+
+Quarto renders in four stages: **parse → execute → convert → write**.
+
+1. **Parse** — reads front matter, resolves `{{< include >}}`, expands parameters.
+2. **Execute** — runs each code cell through its engine (Jupyter, knitr, Julia engine), honoring `cache`/`freeze`.
+3. **Convert** — Pandoc/Typst intermediate; cell outputs become tables, figures, raw HTML/Tex.
+4. **Write** — emits docx/typst/html/revealjs to `output-dir`.
+
+Implication: `cache` is checked in stage 2; `freeze` makes stage 2 a no-op for committed outputs. If you change data but not the `.qmd`, a cached cell still re-runs only if its input file mtime changed; Quarto tracks cell dependencies via hashes when possible.
+
+### 13.3 Parameters as a programming interface
+
+Parameters are not just text substitution. They are real variables in the execution environment:
+
+- **Jupyter/Python**: cell tagged `parameters` runs first; `-P` overrides inject into that cell's namespace.
+- **knitr/R**: `params` list; access via `params$audience` or `params[["audience"]]`.
+- **Julia**: keys become bindings in `Main`; hyphens invalid (`week_start` OK, `week-start` not).
+
+Advanced patterns:
+
+**Typed parameters with defaults and validation** (Python example):
+
+```python
+#| tags: [parameters]
+audience = "ops"
+week_start = "2026-08-10"
+period = "week"   # week | month | quarter | year
+
+assert audience in {"exec","ops","shift","qa","analyst"}
+assert period in {"week","month","quarter","year"}
+```
+
+**File-driven batch** (no CLI flag per report):
+
+```powershell
+# params-exec.yml
+audience: exec
+week_start: 2026-08-10
+period: week
+
+quarto render weekly.qmd --execute-params params-exec.yml --to typst
+```
+
+**Dynamic parameter generation** — generate `params/*.yml` from a control table, then loop:
+
+```powershell
+$matrix = @(
+  @{audience="exec"; week="2026-08-10"; period="week"},
+  @{audience="ops";  week="2026-08-10"; period="week"},
+)
+foreach ($m in $matrix) {
+  $m | ConvertTo-Json | Set-Content "params/$(($m.audience)).yml"
+  quarto render weekly.qmd --execute-params "params/$($m.audience).yml" `
+    --output-file "$($m.audience)-$($m.week).pdf" --to typst
+}
+```
+
+### 13.4 Conditional content
+
+`when-format` blocks (already in §6.2) let you ship HTML-only interactivity and print-only figures from one source:
+
+```markdown
+::: {when-format="html"}
+```{python}
+#| echo: false
+import plotly.express as px
+...
+```
+:::
+
+::: {when-format="typst"}
+![Print-grade figure](fig-volume.png){fig-cap="Full caption for PDF"}
+:::
+```
+
+Combine with parameters for audience-conditional narrative:
+
+```markdown
+::: {when-audience="exec"}
+High-level summary bullets only.
+:::
+
+::: {when-audience="ops"}
+Shift-level detail with drill-down table.
+:::
+```
+
+> Note: `when-audience` is not a native Quarto keyword — implement it via a `{python}` cell printing `asis` output, or via a Lua filter (§13.8). Native conditionals are format-based (`when-format`), engine-based (cell `engine`), and parameter-driven (`if audience == "…"`).
+
+---
+
+### 13.5 Custom output formats
+
+Quarto formats are Pandoc/Lua/Typst templates under the hood. You can ship a custom format as a directory:
+
+```
+formats/
+  dma-report/
+    _format.yml
+    template.docx      # reference doc for Word
+    template.typ       # Typst skeleton
+    brand.lua          # Lua filter
+```
+
+`_format.yml`:
+
+```yaml
+format:
+  docx:
+    reference-doc: template.docx
+  typst:
+    template: template.typ
+    pdf-standard: ["a-2b", "ua-1"]
+  html:
+    theme: dma-theme.scss
+    include-in-header: header.html
+```
+
+Use it: `format: dma-report` or `format: [dma-report, docx]`. Custom formats are the cleanest way to enforce company branding at scale — one `_format.yml` consumed by every report project.
+
+### 13.6 Programmatic rendering (not just the CLI)
+
+Quarto is callable from your analysis languages, which matters when the report is one step in a larger pipeline:
+
+**Python** (`quarto` PyPI package):
+
+```python
+import quarto
+quarto.render("weekly.qmd", execute_params={"audience": "exec", "week_start": "2026-08-10"}, to="typst")
+```
+
+**R** (`quarto` CRAN package):
+
+```r
+quarto::quarto_render("weekly.qmd",
+  execute_params = list(audience = "ops", week_start = "2026-08-10"),
+  output_format = "typst",
+  output_file = "ops-2026-08-10.pdf")
+```
+
+**Julia** — shell out or use `Quarto.jl` when available; otherwise `run(`quarto render …`)`.
+
+Programmatic rendering lets a DuckDB ETL job trigger a report render on completion, with parameters pulled straight from the query result.
+
+### 13.7 Project types beyond `default`
+
+| `project.type` | Best for | Render unit |
+|---|---|---|
+| `default` | One-off reports | single `.qmd` |
+| `website` | Multi-page reporting portal (`duckdb-lab/_quarto.yml` already uses this) | directory of `.qmd` |
+| `book` | Multi-chapter customer guides | chapters merged per format |
+| `dashboard` | Shiny/Observable/Python interactive dashboards | server-rendered |
+| `revealjs` | Slide decks | single `.qmd` with slide breaks (`---`) |
+
+Render scope: `quarto render` (whole project) vs `quarto render file.qmd` (one document). Websites support `render:` include/exclude lists in `_quarto.yml` — useful for CI that only rebuilds changed reports.
+
+### 13.8 Lua filters (advanced customization)
+
+When YAML and cell options aren't enough, a Lua filter transforms the Pandoc AST between convert and write. Drop `filters/brand.lua` next to the project and reference it:
+
+```yaml
+format:
+  typst:
+    filters:
+      - filters/brand.lua
+```
+
+Typical uses: rewrite table headers to DMA style, inject page headers/footers, convert specific Div blocks to callout boxes, add watermark to executive PDFs. Filters run identically across engines, making them the portable customization layer.
+
+---
+
+## 14. Output Formats Deep Dive
+
+### 14.1 Typst (PDF) — production default
+
+Quarto bundles Typst; no LaTeX install. Key options:
+
+```yaml
+format:
+  typst:
+    toc: true
+    number-sections: true
+    pdf-standard: ["a-2b", "ua-1"]   # PDF/A compliance for audit records
+    margin: 1in
+    papersize: letter
+    fontsize: 11pt
+    lineheight: 1.5
+    keep-typ: true                  # retain .typ source for debugging
+    template: reports/templates/report.typ   # custom skeleton
+    mainfont: "TeX Gyre Termes"
+    fontsize: 11pt
+```
+
+`pdf-standard` values include `a-1b`, `a-2b`, `a-3b`, `ua-1`, `ua-2`, `x-1`, `x-1a`, `x-2`, `x-2a`, `x-4`, `x-4r`, `p-1`. For customer-facing archival PDFs, `a-2b` or `ua-1` is the safe choice.
+
+Custom Typst template (`report.typ`):
+
+```typ
+#import "@preview/quarto-typst:0.1.0": *
+
+#show page: it => {
+  page(margin: 1in),
+  header([DMA — Internal]),
+  footer([Page {counter.page} of {counter.pages}])
+}
+```
+
+Compile speed: Typst renders in seconds; TinyTeX/LaTeX in minutes. Only reach for LaTeX if a customer or AHJ mandates it.
+
+### 14.2 DOCX (Word)
+
+Word output honors `reference-doc` styles only. Typst components, custom callout CSS, and fine typography do **not** transfer. Design tables/figures to survive all three outputs.
+
+```yaml
+format:
+  docx:
+    reference-doc: assets/reference.docx   # build once, reuse everywhere
+    toc: true
+    number-sections: true
+```
+
+Building `reference.docx`: render a doc once to docx, open in Word, restyle Normal/Heading 1–3/Table/Caption with DMA fonts/colors, save as `assets/reference.docx`. Every future render inherits it.
+
+### 14.3 HTML
+
+Best for preview and internal sharing. Options:
+
+```yaml
+format:
+  html:
+    theme: cosmo        # or custom dma-theme.scss
+    toc: true
+    code-fold: true     # analysts can expand code
+    code-tools: true    # copy/download buttons
+    embed-resources: true   # single-file HTML for email
+    lightbox: true      # click figures to enlarge
+```
+
+`code-fold: true` is the analyst variant; exec reports should set `echo: false` project-wide so no code leaks to customers.
+
+### 14.4 RevealJS (slides)
+
+```yaml
+format:
+  revealjs:
+    theme: simple
+    transition: slide
+    slide-number: true
+    chalkboard: true
+    menu: true
+```
+
+Slide breaks: `---` between slides. Fragments (`> `. incremental) reveal bullets one at a time.
+
+### 14.5 Format matrix — which to ship
+
+| Audience | Format | Rationale |
+|----------|--------|-----------|
+| Executives | typst (PDF) | Archival, PDF/A, no editable temptation |
+| Ops/shift | docx | Mark-up, email circulation, comments |
+| QA/auditors | typst + docx | PDF for record, docx for notes |
+| Analysts | html | `code-fold`, interactive figures, repro appendix |
+| All-hands deck | revealjs | Slides from same source |
+
+---
+
+## 15. Projects, Includes, and Partial Management
+
+### 15.1 `_quarto.yml` anatomy (advanced)
+
+```yaml
+project:
+  type: default
+  output-dir: _out
+  execute-dir: project   # render from root; required for relative paths
+
+execute:
+  engine: jupyter        # or knitr / julia
+  daemon: true           # keep engine warm across renders (R/Python)
+  echo: false
+  warning: false
+  message: false
+  cache: false           # enable per-cell instead
+  freeze: auto           # commit slow cells; review before committing
+
+format:
+  html:
+    theme: cosmo
+    code-fold: true
+  docx:
+    reference-doc: assets/reference.docx
+  typst:
+    pdf-standard: ["a-2b", "ua-1"]
+    margin: 1in
+    papersize: letter
+    fontsize: 11pt
+
+brand: reports/templates/brand.yml
+lang: en
+date-format: "long"
+metadata-files: [metadata.yml]
+```
+
+`metadata-files` injects YAML into every document — ideal for company-wide fields (`classification: internal`, `owner: reporting-team`).
+
+### 15.2 Partials (`{{< include >}}`)
+
+Partials are `.qmd` or `.md` fragments inlined at render time. Use them for:
+
+- Methods appendix (identical across all 20 reports)
+- Threshold / standards table (single source of truth)
+- Reproducibility appendix (§6.5)
+- Cover page + disclaimer block
+
+```markdown
+<!-- weekly.qmd -->
+## Methods
+
+{{< include _partials/methods.qmd >}}
+
+## Reproducibility
+
+{{< include _partials/reproducibility.qmd >}}
+```
+
+Partials can themselves contain parameters and code cells; they execute in place.
+
+### 15.3 Project layout (production)
+
+```
+quarto-lab/
+  _quarto.yml            # project config + formats
+  brand.yml              # company brand (logos, colors)
+  metadata.yml           # classification, owner, version
+  weekly.qmd             # parameterized template
+  render-all.ps1         # audience × period batch
+  params/
+    ops.yml / exec.yml / shift.yml / qa.yml / analyst.yml
+  _partials/
+    cover.qmd
+    methods.qmd
+    thresholds.qmd
+    reproducibility.qmd
+  formats/
+    dma-report/          # custom output format (§13.5)
+      _format.yml
+      template.docx
+      template.typ
+  filters/
+    brand.lua            # optional Lua customization
+  assets/
+    reference.docx
+  _out/                  # gitignore; rebuilt, never edited
+```
+
+Convention: source committed; `_out/` rebuilt from source, never hand-edited.
+
+---
+
+## 16. Batch Rendering and Scheduling
+
+### 16.1 The audience × period matrix
+
+```powershell
+# render-all.ps1 — full matrix, both formats
+$audiences = @("exec","ops","shift","qa","analyst")
+$periods = @("week")
+$weeks = @("2026-08-10","2026-08-17","2026-08-24")
+
+foreach ($a in $audiences) {
+  foreach ($w in $weeks) {
+    $out = "${a}-${w}"
+    quarto render weekly.qmd -P audience:$a -P week_start:$w `
+      --output-file "${out}.docx" --to docx
+    quarto render weekly.qmd -P audience:$a -P week_start:$w `
+      --output-file "${out}.pdf" --to typst
+  }
+}
+```
+
+For M/Q/Y, widen the SQL window via `period` and `week_start` parameters; the `.qmd` changes only titles and window text.
+
+### 16.2 CI / scheduled rendering
+
+GitHub Actions example (`.github/workflows/weekly-reports.yml`):
+
+```yaml
+name: Weekly Customer Reports
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install Python deps
+        run: pip install great_tables plotnine pandas duckdb
+      - name: Render all reports
+        run: pwsh -File quarto-lab/render-all.ps1
+      - name: Publish artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: quarto-lab/_out/
+```
+
+For customer delivery, publish the `_out/` PDFs to Posit Connect (`quarto publish posit-connect-cloud`), GitHub Pages (`quarto publish gh-pages`), or an internal file share. `quarto publish` versiones each deploy and keeps render history.
+
+### 16.3 Freeze discipline in CI
+
+- `freeze: auto` commits frozen cell outputs. Review frozen outputs in PR — a frozen verdict cell would lie about new data.
+- **Rule**: freeze slow figures/forecasts; never freeze conclusions, verdicts, or anything computed from fresh data.
+- In CI, consider `quarto render --execute-freeze` to validate that frozen outputs are current, then `quarto render` without freeze for the customer delivery.
+
+---
+
+## 17. Tables, Figures, and Visuals
+
+### 17.1 KPI scorecards
+
+**Python — great_tables:**
+
+```python
+from great_tables import GT, style
+(GT(kpi)
+ .fmt_number(columns=["pct_20s","pct_15s"], decimals=1)
+ .fmt_number(columns=["p90_queue"], decimals=0)
+ .tab_header(title="Answering & Processing Compliance")
+ .tab_source_note("Source: duckdb-lab analytics.duckdb · week {week_start}")
+ .cols_align(align="center"))
+```
+
+**R — gt:**
+
+```r
+library(gt)
+kpi |>
+  gt() |>
+  fmt_number(columns = c(pct_20s, pct_15s), decimals = 1) |>
+  tab_header(title = "Answering & Processing Compliance")
+```
+
+Conditional coloring (Python):
+
+```python
+from great_tables import GT, style
+(GT(kpi)
+ .fmt_number(columns=["pct_20s"], decimals=1)
+ .data_color(
+   columns=["pct_20s"],
+   palette=["#d62728","#ffbb78","#2ca02c"],
+   domain=[85, 90, 95]))
+```
+
+### 17.2 Figures with reference lines
+
+```python
+#| label: fig-circadian
+#| fig-cap: "Handle time by hour with NENA reference line"
+import plotnine as p9
+(p9.ggplot(df, p9.aes(x="hour", y="handle_time"))
+ + p9.geom_line(color="#1f77b4")
+ + p9.geom_hline(yintercept=64, linetype="dashed", color="#d62728")
+ + p9.labs(x="Hour of day", y="Median handle time (s)"))
+```
+
+Cross-reference elsewhere: `@fig-circadian` renumbers automatically.
+
+### 17.3 Format-conditional figures
+
+Use `when-format` (§6.2) to ship Plotly interactivity in HTML and static PNG/Typst figures in PDF — same narrative, different medium.
+
+---
+
+## 18. Branding and Design Tokens
+
+### 18.1 `brand.yml`
+
+```yaml
+# reports/templates/brand.yml
+title-format:
+  font-size: 24pt
+  text-color: "#1f3864"
+  background-color: "#ffffff"
+body-format:
+  font-size: 11pt
+  text-color: "#333333"
+links:
+  text-color: "#1f3864"
+callout:
+  note:
+    background-color: "#eef4fb"
+    border-color: "#1f3864"
+    text-color: "#1f3864"
+figure:
+  caption-format:
+    font-size: 9pt
+    text-color: "#666666"
+table:
+  header-background-color: "#1f3864"
+  header-text-color: "#ffffff"
+```
+
+Referenced in `_quarto.yml` via `brand: reports/templates/brand.yml`. Applies across docx/typst/html where the format supports it.
+
+### 18.2 DMA palette in tables/figures
+
+Keep DMA colors in one constants file (`Reporting Engine/palettes/`), imported into each report's cells:
+
+```python
+# colors.py (shared)
+DMA_BLUE = "#1f3864"
+DMA_RED = "#d62728"
+DMA_GREEN = "#2ca02c"
+DMA_AMBER = "#ffbb78"
+```
+
+Reference `Reporting Engine/palettes/` from this note; tables/figures pull from there so rebranding is one file change.
+
+---
+
+## 19. Reproducibility and Audit Trail
+
+Every customer report must close with a reproducibility appendix (§6.5), extended here:
+
+```markdown
+## Appendix — reproducibility
+
+- Report version: `quarto-lab/weekly.qmd` (git commit)
+- Rendered: `{python} import datetime; print(datetime.datetime.now().isoformat())`
+- Data snapshot hash: SHA-256 of source table (first 12 chars)
+- Week window: `{python} print(week_start)` · Audience: `{python} print(audience)` · Period: `{python} print(period)`
+- Random seeds: bootstrap 7, backtest deterministic
+- Engine: `{python} import sys; print(sys.version)` + package lock
+- Package lock: `requirements.txt` (Python) / `Project.toml` + `Manifest.toml` (Julia)
+- Render command: `quarto render weekly.qmd -P audience:ops -P week_start:2026-08-10 --to typst`
+```
+
+Store the rendered PDF + the exact command in the audit record. If a number is challenged, re-render from git — never hand-edit output.
+
+---
+
+## 20. Caching, Freezing, and Performance
+
+| Strategy | When to use | Risk |
+|----------|-------------|------|
+| `cache: true` (cell) | Slow cells, dev iteration | Cache invalidation on data change |
+| `freeze: auto` | Committed outputs, CI speed | Stale frozen conclusions |
+| `cache: false` | Final customer render | Slower, but always current |
+| `daemon: true` | Repeated renders (R/Python) | Engine state persists; restart if stale |
+
+Performance tips:
+- Freeze forecasts and bootstrap figures (expensive, change rarely).
+- Never freeze the verdict, KPI table, or anything parameter-dependent.
+- In CI, render with `--execute-freeze` to catch stale freezes, then render fresh for delivery.
+- Julia first render pays precompilation once; warm the environment in CI setup.
+
+---
+
+## 21. Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---------|-------------|-----|
+| `quarto: command not found` | CLI not on PATH | Install from quarto.org/download; verify `quarto --version` |
+| Engine not found (`quarto check`) | Jupyter/R/Julia missing | Install engine + `quarto check jupyter/knitr/julia` |
+| Parameter ignored | Wrong declaration dialect | Jupyter needs `parameters` tag; R/Julia use YAML `params:` |
+| Table breaks in Word | Typst-specific styling | Simplify table; set `reference-doc`; test docx output |
+| Frozen output stale | `freeze` skipping execution | Re-render without freeze for customer delivery |
+| Paths break on another machine | Rendered from subfolder | Always render from project root |
+| Julia slow first render | Precompilation | `freeze: auto` or pre-warmed CI environment |
+| Cross-ref unresolved | Missing `#| label:` | Add label to table/figure; use `@label` |
+
+Debug commands:
+- `quarto check` — verify engines
+- `quarto render --to html --verbose` — see render stages
+- `keep-typ: true` — inspect the intermediate `.typ` source for PDF issues
+
+---
+
+## 22. Security and Governance
+
+- **No secrets in parameters**: `-P` values appear in process lists and shell history. Pass credentials via environment variables read inside cells, never as report parameters.
+- **Classification metadata**: use `metadata-files` to stamp `classification: internal` on every render.
+- **Outputs are artifacts**: `_out/` is gitignored and rebuilt; the auditable artifact is the rendered PDF + render command, committed to the records store.
+- **Parameter validation**: assert allowed values for `audience`/`period` to prevent injection-style mistakes (`assert audience in {...}`).
+
+---
+
+## 23. Quick Reference Card
+
+```
+quarto --version                # verify CLI
+quarto check                    # verify engines
+quarto preview weekly.qmd       # live HTML while editing
+quarto render weekly.qmd --to docx
+quarto render weekly.qmd --to typst
+quarto render weekly.qmd -P audience:exec -P week_start:2026-08-10 --to typst
+quarto render weekly.qmd --execute-params params/exec.yml --to typst
+quarto publish posit-connect-cloud   # deliver to customers (when configured)
+quarto publish gh-pages              # internal static site
+```
+
+**One-liner mental model:** one `.qmd` template × parameters (audience, week, period) × formats (docx for ops, typst for archive) = all customer reports from a single source, re-rendered, never hand-edited.
+
+---
+
+## 24. Remaining Open Questions
+
+- [ ] Adopt `dma-report` custom format (`formats/`) to centralize branding?
+- [ ] Freeze slow forecast figures in `_quarto.yml` (`freeze: auto`)?
+- [ ] Schedule weekly render via GitHub Actions or internal scheduler?
+- [ ] Choose Posit Connect vs internal file share for customer delivery?
+- [ ] Lock Quarto version in `pins.txt` (currently 1.11.9 in duckdb-lab vs 1.9.38 referenced here) — align before freeze.
+
+*Updated 2026-12-15 with §13–§24 advanced programming reference.*

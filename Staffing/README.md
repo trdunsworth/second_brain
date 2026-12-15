@@ -17,7 +17,7 @@ tags:
 # Staffing — Index
 
 > Goal: decide whether the proposed staffing-model comparison workflows are buildable, and plan them.
-> **Start with [[Staffing_Workflow_Feasibility]]** (step 1, call-takers), then **[[Staffing_Dispatcher_Feasibility]]** (step 2, dispatchers) and **[[Staffing_Dispatcher_Methods]]** (the dispatcher literature base). [[Staffing_Model_Reference]] is the formula reference; [[Staffing_Sources]] is the annotated bibliography.
+> **Start with [[Staffing_Workflow_Feasibility]]** (step 1, call-takers), then **[[Staffing_Dispatcher_Feasibility]]** (step 2, dispatchers) and **[[Staffing_Dispatcher_Methods]]** (the dispatcher literature base). [[Staffing_Model_Reference]] is the formula reference; [[Staffing_Sources]] is the annotated bibliography. [[Staffing_Game_Theory_Framing]] and [[Staffing_Game_Theory_Prior_Art]] are the game-theory layer — notes only, no calculator yet.
 
 ## The two workflows
 
@@ -124,6 +124,8 @@ SynthCCD volume series (911 + non-emg + abandoned, hourly)
 | [[Staffing_Dispatcher_Feasibility]] | **Step 2.** Why dispatch isn't a queue; the nine metrics and their derivation; σ as the centrepiece; Oregon's evidence that Erlang fails at both tails; 5-phase plan; forward link to forecasting |
 | [[Staffing_Dispatcher_Methods]] | The dispatcher literature base: workload-unit, concurrency, radio loading, cognitive load — why the calculation differs from call-takers, and the composite max-of-constraints formulation |
 | [[Staffing_Forecasting_Experiment]] | **Step 3.** Vendor claim decomposed into V1–V4; seven testable critiques (incl. convexity of C in *a*, provable from the local PDF; line-type mixture; correlated block errors); conformal reframed; marginal-vs-conditional coverage as the crux; point-forecast menu from the EMS literature; eight pre-registered hypotheses |
+| [[Staffing_Game_Theory_Framing]] | How to approach modern game theory in staffing models — conceptual framing only, no calculator; two distinct games (strategic servers, strategic customers); what changes in the staffing math; candidate research lifts ranked by promise |
+| [[Staffing_Game_Theory_Prior_Art]] | Game-centric queueing theories already developed — annotated prior art: Gopalakrishnan et al. (2016), Zhan & Ward (2019), Zhong/Gopalakrishnan/Ward (2023), Naor (1969), Hassin & Haviv (2003); research openings where nothing exists yet |
 | [[Staffing_Model_Reference]] | Erlang B / C / A, square-root, marginal analysis — equations numbered to Whitt (2002), validity boundaries, parameter availability mapped to SynthCCD |
 | [[Staffing_Sources]] | Eight tiers, incl. **NENA-REF-001**, **Oregon Erlang**, **EnbPI**, **SPCI**, **CQR impossibility**, **EMS demand-pattern accuracy** |
 | `ErlangBandCFormulas.pdf` | Whitt (2002), IEOR 6707, Columbia — the local anchor source. ⚠️ Type3 font with no Unicode map: extract by rendering to image, not by naive parsing |
@@ -154,6 +156,7 @@ SynthCCD volume series (911 + non-emg + abandoned, hourly)
 - [x] Step 1 feasibility verdict + 5-phase plan
 - [x] Step 2 feasibility verdict + 5-phase plan
 - [x] Step 3 feasibility verdict + design with pre-registered hypotheses
+- [x] Game theory framing notes + prior art added ([[Staffing_Game_Theory_Framing]], [[Staffing_Game_Theory_Prior_Art]])
 - [ ] Step 1 Phase 0 — verify the answer-time generator in SynthCCD source
 - [ ] Step 1 Phases 1–5
 - [ ] Step 2 Phase 0 — confirm schema, set realistic shift config
