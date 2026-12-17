@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-16.md",
+                "file": "journal/2026-12-17.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-16"
+              "title": "2026-12-17"
             }
           },
           {
@@ -253,13 +253,14 @@
   },
   "active": "80270267eeddec14",
   "lastOpenFiles": [
+    "journal/2026-12-16.md",
+    "journal/2026-12-17.md",
     "HOTKEYS.md",
     "Synthetic_Data/SynthGIS/TODO.md",
     "GIS/TODO.md",
     "GIS/09-synthgis/README.md",
     "GIS/09-synthgis",
     "GIS/01-basics/README.md",
-    "journal/2026-12-16.md",
     "GIS/08-workflows/README.md",
     "GIS/08-workflows",
     "GIS/07-advanced/README.md",
@@ -287,7 +288,6 @@
     "Languages/Romance_Languages/Asturian_Basics.md",
     "Languages/Romance_Languages/Sardinian_Basics.md",
     "Languages/Romance_Languages/Occitan_Basics.md",
-    "Languages/Romance_Languages/Galician_Basics.md",
     "Languages/Romance_Languages",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image8.png",
