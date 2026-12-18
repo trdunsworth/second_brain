@@ -25,7 +25,7 @@ The following research areas will be integrated:
 2. Time Series Forecasting
 3. AI assisted reporting engines
 4. Constructed languages
-5. Synthetic data generation
+5. Synthetic data engineering
 6. Development of an AI-assisted Computer Aided Dispatch product
 7. Game-centric Queueing Theory
 
