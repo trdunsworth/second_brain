@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-19.md",
+                "file": "journal/2026-12-20.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-19"
+              "title": "2026-12-20"
             }
           },
           {
@@ -253,8 +253,9 @@
   },
   "active": "80270267eeddec14",
   "lastOpenFiles": [
-    "journal/2026-12-18.md",
     "journal/2026-12-19.md",
+    "journal/2026-12-20.md",
+    "journal/2026-12-18.md",
     "HOTKEYS.md",
     "Attitude Adjustment/master_plan.md",
     "Attitude Adjustment/files/Surya_Das_Research_Document.md",
@@ -278,7 +279,6 @@
     "Attitude Adjustment/files/relapse_prevention_toolbox.md",
     "Attitude Adjustment/files/README.md",
     "Attitude Adjustment/files/PROJECT_STATUS.md",
-    "Attitude Adjustment/files/pleasure_predicting_sheet.md",
     "Attitude Adjustment/files/opencode.json",
     "Attitude Adjustment/files/blog_post_template.qmd",
     "Attitude Adjustment/files",
