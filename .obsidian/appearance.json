@@ -1,5 +1,5 @@
 {
-  "textFontFamily": "CommitMonoTonyD,CommitMonoDrDMac,CommitMonoDrD,CommitMonoDrDLinux,Inter,system-ui,sans-serif",
+  "textFontFamily": "Helvetica,CommitMonoTonyD,CommitMonoDrDMac,CommitMonoDrD,CommitMonoDrDLinux,Inter,system-ui,sans-serif",
   "monospaceFontFamily": "CommitMonoTonyD,CommitMonoDrDMac,CommitMonoDrDLinux,Adwaita Mono",
   "baseFontSize": 13,
   "cssTheme": "DMA Theme",
@@ -9,6 +9,6 @@
   "enabledCssSnippets": [
     "fix-text-font"
   ],
-  "interfaceFontFamily": "CommitMonoTonyD,CommitMonoDrDMac,CommitMonoDrDLinux,Adwaita Sans",
+  "interfaceFontFamily": "Helvetica,CommitMonoTonyD,CommitMonoDrDMac,CommitMonoDrDLinux,Adwaita Sans",
   "showRibbon": true
 }

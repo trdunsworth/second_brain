@@ -13,12 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-22.md",
+                "file": "journal/2026-12-23.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-22"
+              "title": "2026-12-23"
             }
           },
           {
@@ -30,7 +33,10 @@
               "state": {
                 "file": "HOTKEYS.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "pinned": true,
               "icon": "lucide-file",
@@ -38,21 +44,23 @@
             }
           },
           {
-            "id": "49e6ca9285a7f50e",
+            "id": "019403d83f17fd5d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Linux/Docker Basics.md",
+                "file": "USERSGUIDE.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Docker Basics"
+              "title": "USERSGUIDE"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -266,44 +274,44 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "49e6ca9285a7f50e",
+  "active": "80270267eeddec14",
   "lastOpenFiles": [
+    "Agents/2603.22519v1.pdf",
+    "journal/2026-12-23.md",
+    "Agents/2412.15605v2.pdf",
+    "Databases/00_Database_Types_Overview_and_Decision_Framework.md",
+    "Databases/15_Application_Database_Selection_Guide.md",
+    "Databases/14_Legacy_Hierarchical_Network_Object.md",
+    "Databases/13_NewSQL_Databases.md",
+    "Databases/12_Multi_Model_Databases.md",
+    "Databases/11_Ledger_and_Immutable_Databases.md",
+    "Databases/10_Spatial_Geospatial_Databases.md",
+    "Databases/09_Vector_Databases.md",
+    "Databases/08_In_Memory_Databases.md",
+    "Databases/07_Search_and_Analytics_Engines.md",
+    "Databases/05_Graph_Databases.md",
+    "Databases/06_Time_Series_Databases.md",
+    "Databases/04_Wide_Column_Databases.md",
+    "Databases/03_Key_Value_Databases.md",
+    "Databases/01_Relational_Databases_RDBMS.md",
+    "Databases/02_Document_Databases.md",
+    "USERSGUIDE.md",
     "HOTKEYS.md",
+    "TODO.md",
+    "Databases/README.md",
+    "Databases",
+    "Databases",
+    "journal/2026-12-22.md",
     "Linux/Docker Basics.md",
     "Linux/Docker and Kubernetes.md",
-    "journal/2026-12-22.md",
     "Linux/Kubernetes Advanced.md",
-    "Linux/Kubernetes Basics.md",
-    "Linux/Docker Advanced.md",
-    "Data Science/Statistics/Experimental Design & A-B Testing.md",
-    "Data Science/Statistics/Sequential Analysis.md",
-    "Data Science/Statistics/Experimental Design & A/B Testing.md",
     "Data Science/Statistics/Experimental Design & A",
-    "Data Science/Statistics/Longitudinal Data Analysis.md",
-    "Data Science/Statistics/Reliability Analysis.md",
-    "Data Science/Statistics/Power Analysis & Sample Size.md",
-    "Data Science/Statistics/Diagnostic Test Statistics.md",
-    "Data Science/Statistics/Spatial Statistics.md",
-    "Data Science/Statistics/Meta-Analysis.md",
-    "Data Science/Statistics/Multivariate Analysis.md",
-    "Data Science/Statistics/Dimensionality Reduction & Factor Analysis.md",
-    "Data Science/Statistics/Correlation Analysis.md",
-    "Data Science/Statistics/Classification Analysis.md",
-    "Data Science/Statistics/Cluster Analysis.md",
-    "Data Science/Statistics/Prescriptive Analytics.md",
-    "Data Science/Statistics/Regression Analysis.md",
-    "Data Science/Statistics/Survival Analysis.md",
-    "Data Science/Statistics/Predictive Analytics.md",
-    "Data Science/Statistics/Exploratory Data Analysis (EDA).md",
     "Attitude Adjustment/files/opencode.json",
     "Attitude Adjustment/files/blog_post_template.qmd",
     "Attitude Adjustment/files",
     "GIS/09-synthgis",
     "GIS/08-workflows",
     "GIS/07-advanced",
-    "GIS/06-nena-standards",
-    "GIS/05-public-safety",
-    "GIS/02-qgis",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image8.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image6.jpg",
