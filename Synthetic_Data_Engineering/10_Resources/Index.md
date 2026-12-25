@@ -13,6 +13,16 @@
 - `09_Best_Practices/Quality_Gates.md` — Mandatory QC framework
 - `03_Tech_Stack/Stack.md` — Standard tech stack & project structure
 
+### Synthetic Data Generators (Python)
+- `../08_Tools_Platforms/SDV.md` — SDV (Synthetic Data Vault): relational + single-table, CTGAN/TVAE/Gaussian Copula — core tabular generator
+- `../08_Tools_Platforms/MOSTLY_AI.md` — MOSTLY AI Synthetic Data SDK: enterprise tabular, TabularARGN, differential privacy
+- `../08_Tools_Platforms/Faker.md` — Faker: programmatic fake data, base layer, largest locale/provider ecosystem
+- `../08_Tools_Platforms/Faker_DeepDive.md` — Faker: full provider catalog (built-in + 25+ community), seeding, custom providers, runnable evaluation examples
+- `../08_Tools_Platforms/Mimesis.md` — Mimesis: fast, zero-dependency fake data with locale support
+- `../08_Tools_Platforms/Mimesis_DeepDive.md` — Mimesis: provider catalog (locale-dependent + universal), Generic, custom providers, schema system, runnable evaluation examples
+- `../08_Tools_Platforms/Misata.md` — Misata: declarative multi-table synthetic data from YAML/SQL/sentence, verifiable DuckDB certificate
+- `../08_Tools_Platforms/DataDreamer.md` — DataDreamer (Luxonis): synthetic image/CV datasets with generative AI & foundation vision models
+
 ### Service Delivery
 - `01_Services/Service_Catalog.md` — All service offerings
 - `04_Project_Templates/Project_Spec_Template.md` — SDS template
@@ -90,6 +100,10 @@
 | **Nixtla** | [nixtla.io](https://nixtla.io) | Time series foundation models |
 | **OpenDP** | [opendp.org](https://opendp.org) | Differential privacy |
 | **Faker** | [faker.readthedocs.io](https://faker.readthedocs.io) | Programmatic fake data |
+| **MOSTLY AI** | [github.com/mostly-ai/mostlyai](https://github.com/mostly-ai/mostlyai) | Enterprise tabular synthesis, TabularARGN, DP |
+| **Mimesis** | [mimesis.name](https://mimesis.name) | Fast fake data, locale-aware, zero dependencies |
+| **Misata** | [github.com/rasinmuhammed/misata](https://github.com/rasinmuhammed/misata) | Declarative multi-table synthetic data, verifiable certificate |
+| **DataDreamer** | [github.com/luxonis/datadreamer](https://github.com/luxonis/datadreamer) | Synthetic image/CV datasets, generative AI + foundation vision |
 | **geopandas** | [geopandas.org](https://geopandas.org) | Geospatial pandas |
 | **networkx** | [networkx.org](https://networkx.org) | Graph algorithms |
 | **overpy** | [github.com/DinoTools/overpy](https://github.com/DinoTools/overpy) | Overpass API (OSM) |
