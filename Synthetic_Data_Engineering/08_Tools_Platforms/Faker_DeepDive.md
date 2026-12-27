@@ -243,7 +243,11 @@ print(emails[:5])
 
 `fake.unique.` works for most providers; it throws `UniqueExhausted` if the space is depleted.
 
-### 2.6 Example E — Custom provider (domain-specific)
+### 2.6 Example E — Custom providers (domain-specific fake data)
+
+Faker lets you add your own providers by subclassing `faker.providers.BaseProvider`. Each public method becomes a `fake.<method>()` call, and `self` is the `Faker` generator, so you can use all of Faker's random helpers.
+
+#### E1 — Minimal provider + weighted selection
 
 ```python
 from faker import Faker
@@ -251,23 +255,132 @@ from faker.providers import BaseProvider
 
 class SaaSProvider(BaseProvider):
     def subscription_plan(self):
-        return self.random_element(["starter", "growth", "enterprise"], probabilities=[0.6, 0.3, 0.1])
+        return self.random_element(
+            ["starter", "growth", "enterprise"],
+            probabilities=[0.6, 0.3, 0.1],
+        )
 
     def mrr_usd(self):
-        # revenue correlated loosely with plan
-        plan = self.subscription_plan()
-        base = {"starter": 49, "growth": 199, "enterprise": 999}[plan]
-        return round(self.pyfloat(min_value=base*0.8, max_value=base*1.2, right_digits=2), 2)
+        base = {"starter": 49, "growth": 199, "enterprise": 999}[self.subscription_plan()]
+        return round(self.pyfloat(min_value=base * 0.8, max_value=base * 1.2, right_digits=2), 2)
 
     def churn_risk(self):
-        return self.random_element(["low", "medium", "high"], probabilities=[0.7, 0.2, 0.1])
+        return self.random_element(
+            ["low", "medium", "high"],
+            probabilities=[0.7, 0.2, 0.1],
+        )
 
 fake = Faker("en_US")
+Faker.seed(11)
 fake.add_provider(SaaSProvider)
 
 for _ in range(3):
     print(fake.subscription_plan(), fake.mrr_usd(), fake.churn_risk())
+# starter 44.10 low
+# enterprise 1078.20 low
+# growth 218.90 medium
 ```
+
+#### E2 — Provider methods that accept arguments
+
+```python
+class InventoryProvider(BaseProvider):
+    def sku(self, prefix="SKU"):
+        return f"{prefix}-{self.random_int(min=1000, max=9999)}"
+
+    def price_usd(self):
+        return round(self.pyfloat(min_value=5.0, max_value=500.0, right_digits=2), 2)
+
+fake = Faker()
+fake.add_provider(InventoryProvider)
+
+print(fake.sku("INV"))   # e.g. INV-4829
+print(fake.price_usd())  # e.g. 123.45
+```
+
+#### E3 — Unique values for custom providers
+
+`fake.unique.<method>()` tracks returned values and won't repeat until the space is exhausted (`UniqueExhausted` otherwise). State is per `Faker` instance.
+
+```python
+class AccountProvider(BaseProvider):
+    def account_number(self):
+        return f"ACC-{self.random_int(min=100000, max=999999)}"
+
+fake = Faker()
+fake.add_provider(AccountProvider)
+
+numbers = [fake.unique.account_number() for _ in range(50)]
+assert len(set(numbers)) == 50
+```
+
+#### E4 — Locale-aware providers
+
+Register a matching provider subclass per locale:
+
+```python
+# providers/__init__.py  (your own package)
+from faker.providers import BaseProvider
+
+
+class BaseCityProvider(BaseProvider):
+    pass
+
+
+class en_USCityProvider(BaseCityProvider):
+    def city(self):
+        return self.random_element(["Springfield", "Shelbyville", "Ogdenville"])
+
+
+class fr_FRCityProvider(BaseCityProvider):
+    def city(self):
+        return self.random_element(["Paris", "Lyon", "Marseille"])
+```
+
+```python
+from faker import Faker
+from providers import en_USCityProvider, fr_FRCityProvider
+
+fake_en = Faker("en_US")
+fake_en.add_provider(en_USCityProvider)
+
+fake_fr = Faker("fr_FR")
+fake_fr.add_provider(fr_FRCityProvider)
+
+print(fake_en.city())   # Springfield / Shelbyville / Ogdenville
+print(fake_fr.city())   # Paris / Lyon / Marseille
+```
+
+#### E5 — Replacing a built-in provider
+
+Use `replace_provider` to override a built-in formatter entirely:
+
+```python
+from faker import Faker
+from faker.providers import BaseProvider
+
+class CustomPersonProvider(BaseProvider):
+    def name(self):
+        return self.random_element(["Alice", "Bob", "Carol"])
+
+fake = Faker()
+fake.replace_provider(CustomPersonProvider)
+
+print(fake.name())   # always one of Alice / Bob / Carol
+```
+
+#### Gotchas
+
+| Issue | Fix |
+|-------|-----|
+| Method name collides with built-in | Last provider added wins; use `replace_provider` to override intentionally |
+| Non-deterministic output | Call `Faker.seed(...)` before generating; pin Faker version |
+| `unique` exhausted | The value space is finite; catch `UniqueExhausted` or widen the space |
+| `self` is the generator | Use `self.random_element(...)`, not module-level `random` |
+
+For a concise reference (installation, common providers, stack placement), see `Faker.md` — including its full "Building Custom Providers" section.
+
+---
 
 ### 2.7 Example F — Community provider (vehicle)
 

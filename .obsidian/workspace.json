@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-25.md",
+                "file": "journal/2026-12-26.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-25"
+              "title": "2026-12-26"
             }
           },
           {
@@ -61,12 +61,12 @@
             }
           },
           {
-            "id": "5a42f68acc7a0933",
+            "id": "f38d9622f1786c91",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis.md",
+                "file": "Synthetic_Data_Engineering/02_Methodology/Approach.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -74,7 +74,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Mimesis"
+              "title": "Approach"
             }
           }
         ],
@@ -292,36 +292,38 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "5a42f68acc7a0933",
+  "active": "f38d9622f1786c91",
   "lastOpenFiles": [
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis_DeepDive.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Faker_DeepDive.md",
     "USERSGUIDE.md",
-    "Link Audit.md",
+    "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
     "HOTKEYS.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Misata.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Faker.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis.md",
+    "Synthetic_Data_Engineering/00_Overview/00_Index.md",
+    "journal/2026-12-26.md",
+    "Synthetic_Data_Engineering/09_Best_Practices/Validation_QA.md",
+    "Synthetic_Data_Engineering/04_Project_Templates/Playground_Pipeline.md",
+    "Synthetic_Data_Engineering/02_Methodology/Temporal_Evolution.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Unstructured_Data.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Geospatial_Coherence.md",
+    "Synthetic_Data_Engineering/09_Best_Practices/Privacy_Compliance.md",
+    "Synthetic_Data_Engineering/02_Methodology/Domain_Correlations.md",
+    "Synthetic_Data_Engineering/09_Best_Practices/Data_Quality_Messiness.md",
+    "Synthetic_Data_Engineering/02_Methodology/Temporal_Realism.md",
+    "Synthetic_Data_Engineering/02_Methodology/Relational_Integrity.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/OSM_Overpass_Address.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_discrete.png",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_continuous.png",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/NumPy_Random_Generator.md",
     "journal/2026-12-25.md",
     "Synthetic_Data_Engineering/08_Tools_Platforms/SDV.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis_DeepDive.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Faker_DeepDive.md",
+    "Link Audit.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Misata.md",
+    "Synthetic_Data_Engineering/08_Tools_Platforms/Faker.md",
     "Synthetic_Data_Engineering/08_Tools_Platforms/DataDreamer.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/MOSTLY_AI.md",
-    "journal/2026-12-24.md",
-    "journal/2026-12-23.md",
     "Agents/2603.22519v1.pdf",
     "Agents/2412.15605v2.pdf",
-    "Databases/00_Database_Types_Overview_and_Decision_Framework.md",
-    "Databases/15_Application_Database_Selection_Guide.md",
-    "Databases/14_Legacy_Hierarchical_Network_Object.md",
-    "Databases/13_NewSQL_Databases.md",
-    "Databases/12_Multi_Model_Databases.md",
-    "Databases/11_Ledger_and_Immutable_Databases.md",
-    "Databases/10_Spatial_Geospatial_Databases.md",
-    "Databases/09_Vector_Databases.md",
-    "Databases/08_In_Memory_Databases.md",
-    "Databases/07_Search_and_Analytics_Engines.md",
-    "Databases/05_Graph_Databases.md",
-    "Databases/06_Time_Series_Databases.md",
     "Databases",
     "Databases",
     "Data Science/Statistics/Experimental Design & A",
@@ -337,8 +339,6 @@
     "New_CAD_Project/media-91e1e99e853a801b/media/image4.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image3.png",
     "New_CAD_Project/media-8fe4a693c2c033a6/media/image1.jpeg",
-    "New_CAD_Project/media-1788a0db4b3ede46/media/image8.JPG",
-    "New_CAD_Project/media-1788a0db4b3ede46/media/image7.JPG",
-    "New_CAD_Project/media-1788a0db4b3ede46/media/image6.JPG"
+    "New_CAD_Project/media-1788a0db4b3ede46/media/image8.JPG"
   ]
 }
