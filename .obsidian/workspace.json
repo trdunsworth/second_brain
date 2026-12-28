@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-26.md",
+                "file": "journal/2026-12-27.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-26"
+              "title": "2026-12-27"
             }
           },
           {
@@ -59,26 +59,8 @@
               "icon": "lucide-file",
               "title": "USERSGUIDE"
             }
-          },
-          {
-            "id": "f38d9622f1786c91",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Synthetic_Data_Engineering/02_Methodology/Approach.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Approach"
-            }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -292,13 +274,15 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "f38d9622f1786c91",
+  "active": "80270267eeddec14",
   "lastOpenFiles": [
+    "journal/2026-12-26.md",
+    "journal/2026-12-27.md",
     "USERSGUIDE.md",
+    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
     "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
     "HOTKEYS.md",
     "Synthetic_Data_Engineering/00_Overview/00_Index.md",
-    "journal/2026-12-26.md",
     "Synthetic_Data_Engineering/09_Best_Practices/Validation_QA.md",
     "Synthetic_Data_Engineering/04_Project_Templates/Playground_Pipeline.md",
     "Synthetic_Data_Engineering/02_Methodology/Temporal_Evolution.md",
@@ -320,8 +304,6 @@
     "Synthetic_Data_Engineering/08_Tools_Platforms/Faker_DeepDive.md",
     "Link Audit.md",
     "Synthetic_Data_Engineering/08_Tools_Platforms/Misata.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Faker.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/DataDreamer.md",
     "Agents/2603.22519v1.pdf",
     "Agents/2412.15605v2.pdf",
     "Databases",
