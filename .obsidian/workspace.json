@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-27.md",
+                "file": "journal/2026-12-28.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-27"
+              "title": "2026-12-28"
             }
           },
           {
@@ -276,8 +276,9 @@
   },
   "active": "80270267eeddec14",
   "lastOpenFiles": [
-    "journal/2026-12-26.md",
     "journal/2026-12-27.md",
+    "journal/2026-12-28.md",
+    "journal/2026-12-26.md",
     "USERSGUIDE.md",
     "Synthetic_Data_Engineering/02_Methodology/Approach.md",
     "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
@@ -303,7 +304,6 @@
     "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis.md",
     "Synthetic_Data_Engineering/08_Tools_Platforms/Faker_DeepDive.md",
     "Link Audit.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Misata.md",
     "Agents/2603.22519v1.pdf",
     "Agents/2412.15605v2.pdf",
     "Databases",
