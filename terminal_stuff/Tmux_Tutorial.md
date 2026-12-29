@@ -15,7 +15,7 @@ tags:
 # tmux Tutorial — Work That Survives Disconnects
 
 > Goal: make tmux muscle memory for the three things it's for: **(1) work that survives SSH drops**, **(2) parallel views of one project**, **(3) repeatable session layouts**. tmux is a *terminal multiplexer* — a server you attach clients to; your shell lives inside it, not inside your SSH connection.
-> Related: [[Tmux_Cheatsheet]] (quick keys), [[Linux_Terminal_Toolkit]] (the tools that run *inside* the panes), [[TUI_Programs]] (what to put in those panes), [[Neovim_Tutorial]] / [[Vim_Tutorial]] (editors that pair beautifully with tmux)
+> Related: [[Tmux_Cheatsheet]] (quick keys), [[Linux_Terminal_Toolkit]] (the tools that run *inside* the panes), [[TUI_Programs]] (what to put in those panes), [[Neovim_Tutorial]] / [[Vim_Tutorial]] (editors that pair beautifully with tmux), [[@Command_Line/Command_Line_Tutorial]] (2027 CLI mastery goal), [[@Command_Line/Command_Line_Toolkit]] (tool reference for panes)
 
 ## How to use this note
 

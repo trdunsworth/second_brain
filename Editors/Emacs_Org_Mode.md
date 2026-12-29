@@ -14,7 +14,7 @@ tags:
 # Emacs Org Mode — Notes as Programs
 
 > Goal: use Org mode for **planning, project tracking, literate data work, and export** — and keep it compatible with this Obsidian vault. Org 9.8 ships with Emacs 31.1. Everything here works in any buffer ending in `.org` (enable with `M-x org-mode`).
-> Related: [[Emacs_Usage]] (install + config) · [[Emacs_Tutorial]] (learning path) · [[Vault_Editor_Workflows]] (vault integration) · [[Lisp_Editor_Integrations]] (org-babel Clojure/CL) · [[quarto_notes]] (reporting angle)
+> Related: [[Emacs_Usage]] (install + config) · [[Emacs_Tutorial]] (learning path) · [[Vault_Editor_Workflows]] (vault integration) · [[Lisp_Editor_Integrations]] (org-babel Clojure/CL) · [[quarto_notes]] (reporting angle) · [[@Command_Line/Writing_CLI]] (org export for terminal writing) · [[Editors_Mind_Map]] (editors cluster graph)
 
 ## How to use this note
 

@@ -15,7 +15,7 @@ tags:
 # Linux Terminal Toolkit — Tools, Parameters, Best Practices
 
 > Goal: a single reference for **which command to reach for, its parameters that matter, and how to use it safely** — classic Unix first, modern Rust/Go replacements second. Aimed at Linux (GNU coreutils) environments; macOS/BSD differences flagged inline. Pair with [[Tmux_Tutorial]] (session wrapper) and the editor notes.
-> Related: [[Tmux_Cheatsheet]] · [[TUI_Programs]] (interactive tools) · [[Terminal_Fluency_Program]] (structured practice) · [[Neovim_Tutorial]] · [[Emacs_Tutorial]]
+> Related: [[Tmux_Cheatsheet]] · [[TUI_Programs]] (interactive tools) · [[Terminal_Fluency_Program]] (structured practice) · [[Neovim_Tutorial]] · [[Emacs_Tutorial]] · [[@Command_Line/Command_Line_Tutorial]] (2027 CLI mastery goal) · [[@Command_Line/Command_Line_Toolkit]] (modern replacements + DS/writing tools)
 
 ## How to use this note
 

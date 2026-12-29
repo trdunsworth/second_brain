@@ -15,7 +15,7 @@ tags:
 # Terminal Fluency Program — 8 Weeks to Fluent (bash, dev+git)
 
 > Goal: go from **comfortable basic** (daily pipes/find/grep, copy-paste scripts) to **fluent**: reaching for the right command without deliberation, writing scripts that fail safely, and doing all real git work from the CLI. Calibrated to **5–8 hrs/week**, **bash**, **dev + git flavored** practice. This is the structured spine; [[Linux_Terminal_Toolkit]] is the lookup table, [[TUI_Programs]] the accelerants.
-> Related: [[Linux_Terminal_Toolkit]] · [[Tmux_Tutorial]] · [[Obsidian_CLI]] · [[TUI_Programs]] · [[Vim_Tutorial]] / [[Neovim_Tutorial]]
+> Related: [[Linux_Terminal_Toolkit]] · [[Tmux_Tutorial]] · [[Obsidian_CLI]] · [[TUI_Programs]] · [[Vim_Tutorial]] / [[Neovim_Tutorial]] · [[@Command_Line/Command_Line_Tutorial]] (2027 CLI mastery goal) · [[@Command_Line/Data_Science_CLI]] (Phase 2 advanced track) · [[@Command_Line/Writing_CLI]] (Phase 3 advanced track)
 
 ## 0. What "fluent" means (exit criteria)
 

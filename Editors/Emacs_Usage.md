@@ -13,7 +13,7 @@ tags:
 # Emacs — Usage Notes
 
 > Goal: Emacs installed and running on **both Macs and Fedora**, the survival keys burned in, and a config you can read line-by-line. Emacs is the "one tool that grows into everything" choice — the price is a configuration you *own* forever. **Current stable: 31.1** (Aug 2026; ships Org 9.8, terminal mouse by default, built-in `which-key`, `user-lisp/` config dir).
-> Related: [[Emacs_Tutorial]] (learning path) · [[Emacs_Cheatsheet]] (keys) · [[Emacs_Org_Mode]] (org deep-dive) · [[Lisp_Editor_Integrations]] (CIDER/SLIME) · [[Obsidian_CLI]] · [[Vault_Editor_Workflows]]
+> Related: [[Emacs_Tutorial]] (learning path) · [[Emacs_Cheatsheet]] (keys) · [[Emacs_Org_Mode]] (org deep-dive) · [[Lisp_Editor_Integrations]] (CIDER/SLIME) · [[Obsidian_CLI]] · [[Vault_Editor_Workflows]] · [[@Command_Line/Command_Line_Tutorial]] (2027 CLI mastery — Emacs beside shell)
 
 ## How to use this note
 

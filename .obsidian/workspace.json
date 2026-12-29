@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-28.md",
+                "file": "journal/2026-12-29.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-28"
+              "title": "2026-12-29"
             }
           },
           {
@@ -41,6 +41,23 @@
               "pinned": true,
               "icon": "lucide-file",
               "title": "HOTKEYS"
+            }
+          },
+          {
+            "id": "318f454b340c772b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Synthetic_Data_Engineering/02_Methodology/Approach.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Approach"
             }
           },
           {
@@ -274,46 +291,46 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "80270267eeddec14",
+  "active": "29de818a13b78983",
   "lastOpenFiles": [
+    "Knowledge_Graph.md",
+    "terminal_stuff/Terminal_Mind_Map.md",
+    "Editors/Editors_Mind_Map.md",
+    "@Command_Line/Command_Line_Mind_Map.md",
+    "assets/fonts/CommitMono/CommitMonoDrD4-700-Regular.ttf",
+    "assets/fonts/CommitMono/CommitMonoDrD4-700-Italic.ttf",
+    "assets/fonts/CommitMono/CommitMonoDrD4-400-Regular.ttf",
+    "assets/fonts/CommitMono/CommitMonoDrD4-400-Italic.ttf",
+    "@Command_Line/Writing_CLI.md",
+    "@Command_Line/README.md",
+    "@Command_Line/Data_Science_CLI.md",
+    "@Command_Line/Command_Line_Tutorial.md",
+    "@Command_Line/Command_Line_Toolkit.md",
+    "@Command_Line",
+    "Command_Line",
+    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
+    "HOTKEYS.md",
+    "Editors/Emacs_Cheatsheet.md",
+    "journal/2026-12-29.md",
+    "Editors/emacs/init.el",
+    "Editors/emacs",
+    "assets/fonts/CommitMono/README.md",
+    "assets/fonts/CommitMono",
+    "assets/fonts",
+    "Editors/Emacs_Tutorial.md",
+    "journal/2026-12-28.md",
     "USERSGUIDE.md",
     "Editors/Emacs_Org_Mode.md",
-    "HOTKEYS.md",
     "Editors/Emacs_Usage.md",
-    "journal/2026-12-28.md",
     "journal/2026-12-27.md",
     "journal/2026-12-26.md",
-    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
     "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
     "Synthetic_Data_Engineering/00_Overview/00_Index.md",
     "Synthetic_Data_Engineering/09_Best_Practices/Validation_QA.md",
     "Synthetic_Data_Engineering/04_Project_Templates/Playground_Pipeline.md",
     "Synthetic_Data_Engineering/02_Methodology/Temporal_Evolution.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Unstructured_Data.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Geospatial_Coherence.md",
-    "Synthetic_Data_Engineering/09_Best_Practices/Privacy_Compliance.md",
-    "Synthetic_Data_Engineering/02_Methodology/Domain_Correlations.md",
-    "Synthetic_Data_Engineering/09_Best_Practices/Data_Quality_Messiness.md",
-    "Synthetic_Data_Engineering/02_Methodology/Temporal_Realism.md",
-    "Synthetic_Data_Engineering/02_Methodology/Relational_Integrity.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/OSM_Overpass_Address.md",
     "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_discrete.png",
     "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_continuous.png",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/NumPy_Random_Generator.md",
-    "journal/2026-12-25.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/SDV.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis_DeepDive.md",
-    "Synthetic_Data_Engineering/08_Tools_Platforms/Mimesis.md",
-    "Agents/2603.22519v1.pdf",
-    "Agents/2412.15605v2.pdf",
-    "Databases",
-    "Databases",
-    "Data Science/Statistics/Experimental Design & A",
-    "Attitude Adjustment/files/opencode.json",
-    "Attitude Adjustment/files/blog_post_template.qmd",
-    "Attitude Adjustment/files",
-    "GIS/09-synthgis",
-    "GIS/08-workflows",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image8.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image6.jpg",

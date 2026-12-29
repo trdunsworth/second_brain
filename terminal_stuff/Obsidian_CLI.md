@@ -15,7 +15,7 @@ tags:
 # Obsidian from the Command Line — CLI, TUI, and Terminal Workflows
 
 > Goal: drive this vault **from the shell** — search, capture, tasks, backlinks, scripted automation — and use the **official Obsidian TUI** when you want interactive vault browsing without the mouse. Decision rule: *runtime/index features → `obsidian` CLI; plain file work → rg/fzf/bat like any other directory*.
-> Related: [[TUI_Programs]] (the wider TUI catalog), [[Linux_Terminal_Toolkit]] (rg/fzf/jq used below), [[Neovim_Tutorial]] (editor-side integration), [[Tmux_Tutorial]] (keep it in a pane)
+> Related: [[TUI_Programs]] (the wider TUI catalog), [[Linux_Terminal_Toolkit]] (rg/fzf/jq used below), [[Neovim_Tutorial]] (editor-side integration), [[Tmux_Tutorial]] (keep it in a pane), [[@Command_Line/Command_Line_Tutorial]] (2027 CLI mastery goal), [[@Command_Line/Writing_CLI]] (vault writing from terminal)
 
 ## How to use this note
 

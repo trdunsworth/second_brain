@@ -29,8 +29,9 @@ tags:
 | Fewer keystrokes, selections as first-class citizens | [[Kakoune_Usage]] |
 | Zero plugin tax, batteries included | [[Helix_Usage]] |
 | Edit **this vault** with any of them, in Markdown/Org/plain formats | [[Vault_Editor_Workflows]] |
-| Learn from zero (full tutorials) | [[Emacs_Tutorial]] · [[Neovim_Tutorial]] · [[Vim_Tutorial]] · [[Kakoune_Tutorial]] · [[Helix_Tutorial]] |
+| Learn from zero (full tutorials) | [[Emacs_Tutorial]] (Lightspeed path) · [[Neovim_Tutorial]] · [[Vim_Tutorial]] · [[Kakoune_Tutorial]] · [[Helix_Tutorial]] |
 | Quick keys, no prose | [[Emacs_Cheatsheet]] · [[Neovim_Cheatsheet]] · [[Vim_Cheatsheet]] · [[Kakoune_Cheatsheet]] · [[Helix_Cheatsheet]] |
+| Cluster knowledge graph | [[Editors_Mind_Map]] · [[Knowledge_Graph]] (top-level map) |
 
 ## The notes
 
@@ -38,6 +39,8 @@ tags:
 | Note | What it is |
 |------|------------|
 | [[Emacs_Usage]] | Install (Mac/Fedora), `-nw` vs GUI, survival keys, buffers/windows, packages (use-package, MELPA), **customization primer**: every file that matters + a working starter init |
+| [[Emacs_Tutorial]] | **Lightspeed path**: zero to productive in one sitting — install, `C-h` discovery, survival keys, paste-and-go `init.el`, completion stack, magit, eglot, org quickstart, vault wiring |
+| [[Emacs_Cheatsheet]] | Dense key reference: discovery, editing, buffers/windows, files, magit, eglot, org, starter init one-liner |
 | [[Emacs_Org_Mode]] | Org mode: headings/TODO/agenda/capture/tables, **org-babel** for R/Python/shell, export to Markdown, using org alongside this vault |
 | [[Neovim_Usage]] | Install, config architecture (`init.lua` layout), lazy.nvim vs new built-in `vim.pack`, LSP/Mason/Treesitter, **customization primer**: the first five edits to make |
 | [[Neovim_Distro_Guide]] | LazyVim · AstroNvim · NvChad · kickstart · mini.nvim · SpaceVim · Lazyman — install, customize **without forking**, update safely, audition with `NVIM_APPNAME` |
@@ -91,7 +94,7 @@ Every note here assumes the environment built by [[Terminal_Fluency_Program]] We
 
 ## Status
 
-- [x] Folder: 7 notes (this index + 6 usage/guide notes), versions verified 2026-11-26
+- [x] Folder: 9 notes (this index + 8 notes: Emacs usage/tutorial/cheatsheet/org-mode, Neovim usage + distro guide, Kakoune, Helix, Vault workflows)
 - [ ] Install one editor end-to-end on the Intel Mac + Fedora lab (manual)
 - [ ] Customization pass #1 for the chosen editor (each note's §Customization checklist)
 - [ ] Vault workflow wired ([[Vault_Editor_Workflows]] §"First wiring")

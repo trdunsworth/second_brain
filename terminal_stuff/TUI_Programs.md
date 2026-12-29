@@ -14,7 +14,7 @@ tags:
 # TUI Programs — Catalog, Keys, and Best Practices
 
 > Goal: a catalog of **terminal user interfaces worth installing** — what each one replaces, how to start, and its "get productive" keys. TUIs are the middle path: richer than flags, cheaper than GUIs, and they live happily inside [[Tmux_Tutorial|tmux]] panes over SSH.
-> Related: [[Linux_Terminal_Toolkit]] (plain CLI tools), [[Obsidian_CLI]] (Obsidian's TUI), [[Terminal_Fluency_Program]] (where these fit in your training), [[Tmux_Tutorial]]
+> Related: [[Linux_Terminal_Toolkit]] (plain CLI tools), [[Obsidian_CLI]] (Obsidian's TUI), [[Terminal_Fluency_Program]] (where these fit in your training), [[Tmux_Tutorial]], [[@Command_Line/Command_Line_Tutorial]] (TUIs inside CLI mastery panes)
 
 ## 1. The universal TUI grammar
 

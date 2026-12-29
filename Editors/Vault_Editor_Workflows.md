@@ -15,7 +15,7 @@ tags:
 # Vault Editor Workflows — Using Any Editor with This Vault
 
 > Goal: edit **this Obsidian vault** (`~/projects/second_brain`) from Emacs, Neovim, Kakoune, or Helix — search, capture, tasks, backlinks, git commits, format conversion — without breaking Obsidian's indexes. Each editor gets a **first wiring** section you can paste today.
-> Related: [[Obsidian_CLI]] (official CLI/TUI) · [[Emacs_Usage]] · [[Emacs_Org_Mode]] · [[Neovim_Usage]] · [[Neovim_Distro_Guide]] · [[Kakoune_Usage]] · [[Helix_Usage]] · [[Tmux_Tutorial]] · [[Lisp_Editor_Integrations]]
+> Related: [[Obsidian_CLI]] (official CLI/TUI) · [[Emacs_Usage]] · [[Emacs_Org_Mode]] · [[Neovim_Usage]] · [[Neovim_Distro_Guide]] · [[Kakoune_Usage]] · [[Helix_Usage]] · [[Tmux_Tutorial]] · [[Lisp_Editor_Integrations]] · [[@Command_Line/Writing_CLI]] (publish from terminal) · [[@Command_Line/Command_Line_Tutorial]] (2027 CLI goal)
 
 ## How to use this note
 

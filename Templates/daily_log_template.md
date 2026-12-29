@@ -228,6 +228,24 @@ all_day: false
 - **CAD Product:** 
 - **Queueing Theory:** 
 
+
+---
+
+## ⌨️ Command Line Practice (2027 Goal: CLI for data science, analytics, writing)
+
+> Track progress toward mastering the command line by 12/31/2027. See [[@Command_Line/Command_Line_Tutorial]] for the phased path.
+
+| Area | Today's practice | Time spent | Notes / links |
+|------|-----------------|------------|---------------|
+| Core fluency | | min | [[Command_Line_Tutorial]] |
+| Data science CLI | | min | [[@Command_Line/Data_Science_CLI]] |
+| Writing CLI | | min | [[@Command_Line/Writing_CLI]] |
+| Tool discovery | | min | [[@Command_Line/Command_Line_Toolkit]] |
+
+**CLI win today:** ________________________  (append to Friday's speed round)
+
+**Commands looked up (log to `~/lab/drills.md`):** ________________________
+
 ---
 
 ## Midday Check-In ({{ MIDDAY_TIME }})
