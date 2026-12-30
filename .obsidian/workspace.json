@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-29.md",
+                "file": "journal/2026-12-30.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-29"
+              "title": "2026-12-30"
             }
           },
           {
@@ -44,23 +44,6 @@
             }
           },
           {
-            "id": "318f454b340c772b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Synthetic_Data_Engineering/02_Methodology/Approach.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Approach"
-            }
-          },
-          {
             "id": "019403d83f17fd5d",
             "type": "leaf",
             "state": {
@@ -75,6 +58,23 @@
               },
               "icon": "lucide-file",
               "title": "USERSGUIDE"
+            }
+          },
+          {
+            "id": "26572b3390195d9f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Time Series/Experiment/10 Literature Survey.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "10 Literature Survey"
             }
           }
         ]
@@ -291,44 +291,43 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "29de818a13b78983",
+  "active": "80270267eeddec14",
   "lastOpenFiles": [
+    "Time Series/Experiment/10 Literature Survey.md",
+    "journal/2026-12-30.md",
+    "USERSGUIDE.md",
+    "Time Series/Experiment/09 Data-Amount Recommendation.md",
+    "Time Series/Experiment/00 Experiment Index and Protocol.md",
+    "Time Series/Experiment/PSAP_Forecast_Experiment.zip",
+    "Time Series/Experiment/03 Nixtlaverse Implementation.zip",
+    "Time Series/Experiment/results/paired_tests.csv",
+    "Time Series/Experiment/results/dm_test_per_tier.csv",
+    "Time Series/Experiment/results/table2_paired_ab.csv",
+    "Time Series/Experiment/results/table1_tier_headline.csv",
+    "Time Series/Experiment/results/per_center_results.csv",
+    "Time Series/Experiment/results",
+    "Time Series/Experiment/score_experiment.py",
+    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
+    "Time Series/Nixtlaverse.md",
+    "Time Series/Experiment/data/holidays.csv",
+    "Time Series/Experiment/08 Execution Log and Checklist.md",
+    "Time Series/Experiment/07 Analysis and Comparison Template.md",
+    "Time Series/Experiment/04 TimeCopilot Implementation.md",
+    "Time Series/Experiment/03 Nixtlaverse Implementation.md",
+    "Time Series/Experiment/06 Validation Protocol.md",
+    "Time Series/Experiment/05 Evaluation Metrics.md",
+    "Time Series/Experiment/02 Forecast Specifications.md",
+    "Time Series/Experiment/01 Synthetic Call-Volume Data.md",
+    "Inbox/README.md",
+    "HOTKEYS.md",
+    "Inbox/Weekly Triage.md",
+    "journal/2026-12-29.md",
     "Knowledge_Graph.md",
     "terminal_stuff/Terminal_Mind_Map.md",
     "Editors/Editors_Mind_Map.md",
     "@Command_Line/Command_Line_Mind_Map.md",
-    "assets/fonts/CommitMono/CommitMonoDrD4-700-Regular.ttf",
-    "assets/fonts/CommitMono/CommitMonoDrD4-700-Italic.ttf",
-    "assets/fonts/CommitMono/CommitMonoDrD4-400-Regular.ttf",
-    "assets/fonts/CommitMono/CommitMonoDrD4-400-Italic.ttf",
     "@Command_Line/Writing_CLI.md",
     "@Command_Line/README.md",
-    "@Command_Line/Data_Science_CLI.md",
-    "@Command_Line/Command_Line_Tutorial.md",
-    "@Command_Line/Command_Line_Toolkit.md",
-    "@Command_Line",
-    "Command_Line",
-    "Synthetic_Data_Engineering/02_Methodology/Approach.md",
-    "HOTKEYS.md",
-    "Editors/Emacs_Cheatsheet.md",
-    "journal/2026-12-29.md",
-    "Editors/emacs/init.el",
-    "Editors/emacs",
-    "assets/fonts/CommitMono/README.md",
-    "assets/fonts/CommitMono",
-    "assets/fonts",
-    "Editors/Emacs_Tutorial.md",
-    "journal/2026-12-28.md",
-    "USERSGUIDE.md",
-    "Editors/Emacs_Org_Mode.md",
-    "Editors/Emacs_Usage.md",
-    "journal/2026-12-27.md",
-    "journal/2026-12-26.md",
-    "Synthetic_Data_Engineering/01_Services/Service_Catalog.md",
-    "Synthetic_Data_Engineering/00_Overview/00_Index.md",
-    "Synthetic_Data_Engineering/09_Best_Practices/Validation_QA.md",
-    "Synthetic_Data_Engineering/04_Project_Templates/Playground_Pipeline.md",
-    "Synthetic_Data_Engineering/02_Methodology/Temporal_Evolution.md",
     "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_discrete.png",
     "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_continuous.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",

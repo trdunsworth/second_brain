@@ -9,7 +9,7 @@ tags:
   - foundation-models
   - frameworks
 created: 2026-10-14
-updated: 2026-10-14
+updated: 2026-12-30
 aliases:
   - timecopilot
   - Agentic Forecasting
@@ -89,6 +89,24 @@ cleanly:
 
 The **Agent** orchestrates. The **Forecaster** executes. The paper stresses you can use
 either alone — and given §4, you probably should.
+
+## How to use this note
+
+This note is the **gateway** to TimeCopilot in this vault: it covers the paper's claims,
+the model hub, the GIFT-Eval result and its mechanism, and the cautions. Runnable usage for
+every part of the framework is in §3, organized by entry point and model family. Per-topic
+deep-dives live in the planned notes linked below — gateway targets, to be written.
+
+| Topic | Planned note |
+|---|---|
+| Agent pipeline — feature analysis, candidate selection, escalation, explanation | [[Time Series/TimeCopilot Agent]] |
+| Forecaster — direct model-by-model usage, CV protocols | [[Time Series/TimeCopilot Forecaster]] |
+| Models — foundation, statistical, ML, neural, one-by-one | [[Time Series/TimeCopilot Models]] |
+| Ensembles — MedianEnsemble, isotonic calibration | [[Time Series/TimeCopilot Ensembles]] |
+
+Import paths follow the hub layout
+(`timecopilot.models.foundation.<model>`, `timecopilot.models.ml`, …); confirm against
+https://timecopilot.dev/model-hub/ before copying — the live hub has drifted from the paper.
 
 ### The agent's three steps, precisely
 
@@ -224,21 +242,29 @@ But the paper is explicit about the mechanism:
 
 ## 3. Usage
 
+### 3.1 The Agent — LLM in charge of the pipeline
+
 ```python
 from timecopilot import TimeCopilot
 
-tc = TimeCopilot(llm="openai:gpt-4o")
+tc = TimeCopilot(llm="openai:gpt-4o")   # or "ollama:llama3" to stay on-prem
 
 result = tc.forecast(
     df=df,
-    query="how many air passengers are expected in the next 12 months?",
+    query="expected 9-1-1 call volume for the next 168 hours?",
 )
 
-print(result.output.user_query_response)
-# "The total expected air passengers for the next 12 months is approximately 5,919."
+print(result.output.user_query_response)   # natural-language answer
+print(result.output.model_selected)        # model the agent chose
+print(result.output.explanation)           # why — the agent's reasoning trace
 ```
 
-Bypassing the agent entirely:
+The agent runs feature analysis → candidate selection with cross-validation → final forecast
++ explanation. Its selection path (which candidates it tried, where it stopped) is stochastic;
+log it if you need to reproduce a pick.
+→ detail: [[Time Series/TimeCopilot Agent]]
+
+### 3.2 The Forecaster — direct, model-by-model
 
 ```python
 from timecopilot import TimeCopilotForecaster
@@ -253,12 +279,88 @@ tcf = TimeCopilotForecaster(models=[
 ])
 
 fcst_df = tcf.forecast(df=df, h=12)
-cv_df   = tcf.cross_validation(df=df, h=12)
+cv_df   = tcf.cross_validation(df=df, h=12)   # pin the scheme — defaults won't match your protocol
+```
+→ detail: [[Time Series/TimeCopilot Forecaster]]
+
+### 3.3 Foundation models
+
+```python
+from timecopilot.models.foundation.timesfm import TimesFM
+from timecopilot.models.foundation.chronos import Chronos
+from timecopilot.models.foundation.tirex import TiRex
+
+tcf = TimeCopilotForecaster(models=[TimesFM(), Chronos(), TiRex()])
+fcst_df = tcf.forecast(df=df, h=12)
 ```
 
-> ⚠️ `cross_validation()` defaults will not match your protocol. See §4.
+The hub lists eleven foundation models (Chronos, FlowState, Moirai, PatchTST-FM, Sundial,
+t0, TabPFN, TiRex/TiRex-2, TimeGPT, TimesFM, Toto); foundation models ship in the separate
+`foundationforecast` package and are re-exported at `timecopilot.models.foundation.*`.
+→ detail: [[Time Series/TimeCopilot Models]]
 
-### Local LLM
+### 3.4 Statistical & classical models
+
+```python
+from timecopilot.models.stats import AutoARIMA, AutoETS, AutoCES, SeasonalNaive, CrostonClassic, ZeroModel, HistoricAverage, Prophet
+```
+
+`CrostonClassic` is the only Croston variant in TimeCopilot — there is no `CrostonSBA`,
+`CrostonOptimized` or TSB; use `statsforecast` directly for intermittent demand
+(see [[Intermittent and Sparse Demand]] §3). `ZeroModel` (predict zero everywhere) is the
+baseline intermittent forecasts need.
+→ detail: [[Time Series/TimeCopilot Models]]
+
+### 3.5 Machine learning models
+
+```python
+from timecopilot.models.ml import AutoLGBM, AutoCatboost, AutoElasticNet, AutoLasso, AutoLinearRegression, AutoRandomForest, AutoRidge, AutoXGBoost
+```
+
+These are `Auto`-wrapped: `MLForecast` tunes them per series. `AutoCatboost` is the
+CatBoost-on-lags configuration from `resources.md` §3.6.
+→ detail: [[Time Series/TimeCopilot Models]]
+
+### 3.6 Neural network models
+
+```python
+from timecopilot.models.neural import AutoDeepAR, AutoNBEATS, AutoNHITS, AutoPatchTST, AutoTFT
+```
+
+Note the split: `AutoPatchTST` (supervised, via NeuralForecast) is a different model from
+`PatchTST-FM` (foundation, via `foundationforecast`) — easy to benchmark the wrong one.
+→ detail: [[Time Series/TimeCopilot Models]]
+
+### 3.7 MedianEnsemble — the reproducible GIFT-Eval core
+
+```python
+from timecopilot.models.foundation.timesfm import TimesFM
+from timecopilot.models.foundation.chronos import Chronos
+from timecopilot.models.foundation.tirex import TiRex
+from timecopilot.models.ensemble import MedianEnsemble   # import path per hub docs
+
+ensemble = MedianEnsemble([Chronos(), TimesFM(), TiRex()])
+fcst_df  = ensemble.forecast(df=df, h=12)   # isotonic projection for monotonic quantiles
+```
+
+This is the fixed, hand-specified combination behind the paper's GIFT-Eval number — no LLM
+involved, and cheap to reproduce in an afternoon. See §2 for the caveat that the agent's
+selection contributes nothing to that result.
+→ detail: [[Time Series/TimeCopilot Ensembles]]
+
+### 3.8 Anomaly detection
+
+Dedicated forecaster example: https://timecopilot.dev/examples/anomaly-detection-forecaster-quickstart/
+
+### 3.9 sktime adapters
+
+Bring in external engines: https://timecopilot.dev/examples/sktime/
+
+### 3.10 Fine-tuning foundation models
+
+Example: https://timecopilot.dev/examples/finetuning/
+
+### 3.11 Local LLM
 
 For 9-1-1 work where call records cannot leave the environment, a local LLM behind the agent
 keeps the pipeline on-premise:
@@ -423,3 +525,5 @@ For your context, item 3 is the one to watch if a hierarchical PSAP structure em
 - [[Practice 03 — Zero-Shot Foundation Model Bake-Off]]
 - [[168-Point Forecast Comparison - Discrete vs Continuous]]
 - [[resources]]
+- [[Time Series/TimeCopilot Agent]] · [[Time Series/TimeCopilot Forecaster]] · [[Time Series/TimeCopilot Models]] · [[Time Series/TimeCopilot Ensembles]]
+  — usage deep-dives (gateway targets, to be written)

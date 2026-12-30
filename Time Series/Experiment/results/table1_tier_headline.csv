@@ -1,0 +1,13 @@
+tier,model,n_centers,mean_adj_r2,mean_owa,owa_below_1_share
+small,Approach A (seasonal 168-point),5,0.14333770778889451,0.9920667752387509,0.8
+small,Approach B (linear 168-step),5,-0.0019981859411371426,1.1716963247924603,0.0
+small,Naive-2 (weekly repeat),5,0.15358768959104926,1.0,0.0
+medium,Approach A (seasonal 168-point),5,0.4284447199959474,1.0168180326066416,0.4
+medium,Approach B (linear 168-step),5,-0.0025612174296843816,1.5659519067248906,0.0
+medium,Naive-2 (weekly repeat),5,0.4438130188992192,1.0,0.0
+large,Approach A (seasonal 168-point),3,0.5911444858405618,0.9718088388388919,1.0
+large,Approach B (linear 168-step),3,-0.0024459900339071083,1.8161049548637287,0.0
+large,Naive-2 (weekly repeat),3,0.537739990460674,1.0,0.0
+mega,Approach A (seasonal 168-point),2,0.7068921701850667,1.0128996484112256,0.0
+mega,Approach B (linear 168-step),2,-0.0017953210009681309,2.4061527053285463,0.0
+mega,Naive-2 (weekly repeat),2,0.7086715608039771,1.0,0.0

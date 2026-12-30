@@ -1,8 +1,8 @@
 ---
 type: reference
 status: active
-updated: 2026-10-16
-topic: "Nixtla's shared-data-contract ecosystem for Python time series forecasting — the seven components in the 2026 paper, plus the two libraries added since, including conformalforecast."
+updated: 2026-12-30
+topic: "Nixtla's shared-data-contract ecosystem for Python time series forecasting — the seven components in the 2026 paper, plus conformalforecast and synforecast added since; example usage for every component."
 created: 2026-10-14
 tags:
   - time-series
@@ -12,6 +12,12 @@ tags:
   - statsforecast
   - neuralforecast
   - mlforecast
+  - hierarchicalforecast
+  - utilsforecast
+  - coreforecast
+  - datasetsforecast
+  - conformalforecast
+  - synforecast
   - conformal-prediction
 aliases:
   - Nixtla Ecosystem
@@ -28,10 +34,9 @@ An ecosystem of **seven interoperable open-source Python libraries** for time se
 forecasting, built around a shared data contract rather than a shared estimator interface.
 **Two more have landed since the paper** — see §2.1 — so the live ecosystem is nine.
 
-> **Updated 2026-10-16.** The paper's seven are accurate as of its Table 1. Since then Nixtla
-> has shipped **`conformalforecast`** (§2.1, §3) and, per the docs index, **`synforecast`** —
-> which this note does not yet cover. The "seven" framing below describes the *paper*; treat the
-> ecosystem as having grown.
+> **Updated 2026-12-30.** `conformalforecast` is covered in §3 and `synforecast` in §4.
+> The "seven" framing below describes the paper's Table 1; the live ecosystem is nine
+> libraries, of which the two additions are pre-1.0.
 
 - **Paper** — Sprangers, O., Mergenthaler Canseco, M., Peixeiro, M. et al. (2026).
   *The Nixtlaverse: An Open-Source Ecosystem for Forecasting.* Accepted, *International
@@ -40,6 +45,26 @@ forecasting, built around a shared data contract rather than a shared estimator 
 - **GitHub** — 🔗 https://github.com/Nixtla
 - **Ecosystem page** — 🔗 https://www.nixtla.io/ecosystem
 - **R client** — `nixtlar`, v1.0.0 on CRAN (2026-06)
+
+## How to use this note
+
+This note is the **gateway** to the Nixtlaverse in this vault: it covers the design idea,
+the shared data contract, the live component list, and one worked cross-library example
+(§10). Component-specific usage — API signatures, gotchas and experiment code — lives in
+the per-library notes linked from the table in §2. Those links are gateway targets; write
+the detailed notes as you work with each library.
+
+| Library | Status | Usage detail |
+|---|---|---|
+| StatsForecast | paper component | [[Time Series/StatsForecast]] |
+| MLForecast | paper component | [[Time Series/MLForecast]] |
+| NeuralForecast | paper component | [[Time Series/NeuralForecast]] |
+| HierarchicalForecast | paper component | [[Time Series/HierarchicalForecast]] |
+| UtilsForecast | paper component | [[Time Series/UtilsForecast]] |
+| CoreForecast | paper component | [[Time Series/CoreForecast]] |
+| DatasetsForecast | paper component | [[Time Series/DatasetsForecast]] |
+| ConformalForecast | added since the paper | §3 (and [[Time Series/ConformalForecast]]) |
+| SynForecast | added since the paper | §4 (and [[Time Series/SynForecast]]) |
 
 ---
 
@@ -61,17 +86,17 @@ standardises **data and output**, not **estimators**.
 
 ## 2. The seven components
 
-| Component | Role | Version* | Licence |
-|---|---|---|---|
-| **StatsForecast** | Local statistical/econometric models — AutoARIMA, ETS, CES, Theta, MSTL, Croston family. Compiled, parallel/distributed over series | 2.0.3 | Apache-2.0 |
-| **MLForecast** | Turns any scikit-learn-compatible regressor into a forecaster — feature construction, recursive or direct multi-step | 1.0.31 | Apache-2.0 |
-| **NeuralForecast** | Global neural architectures — N-HiTS, N-BEATS, PatchTST, MLP, RNN, Transformers — with point and probabilistic losses | 3.2.0 | Apache-2.0 |
-| **HierarchicalForecast** | Reconciliation as a post-processing step over any engine's forecasts | 1.3.1 | Apache-2.0 |
-| **UtilsForecast** | Evaluation, preprocessing (`fill_gaps`), plotting. The shared validation layer | 0.2.16 | Apache-2.0 |
-| **CoreForecast** | Compiled grouped numerical operations the three engines build on | 0.0.18 | Apache-2.0 |
-| **DatasetsForecast** | Benchmark dataset loaders (M5, Monash, …) | 1.0.0 | MIT |
+| Component | Role | Version* | Licence | Usage detail |
+|---|---|---|---|---|
+| **StatsForecast** | Local statistical/econometric models — AutoARIMA, ETS, CES, Theta, MSTL, Croston family. Compiled, parallel/distributed over series | 2.0.3 | Apache-2.0 | [[Time Series/StatsForecast]] |
+| **MLForecast** | Turns any scikit-learn-compatible regressor into a forecaster — feature construction, recursive or direct multi-step | 1.0.31 | Apache-2.0 | [[Time Series/MLForecast]] |
+| **NeuralForecast** | Global neural architectures — N-HiTS, N-BEATS, PatchTST, MLP, RNN, Transformers — with point and probabilistic losses | 3.2.0 | Apache-2.0 | [[Time Series/NeuralForecast]] |
+| **HierarchicalForecast** | Reconciliation as a post-processing step over any engine's forecasts | 1.3.1 | Apache-2.0 | [[Time Series/HierarchicalForecast]] |
+| **UtilsForecast** | Evaluation, preprocessing (`fill_gaps`), plotting. The shared validation layer | 0.2.16 | Apache-2.0 | [[Time Series/UtilsForecast]] |
+| **CoreForecast** | Compiled grouped numerical operations the three engines build on | 0.0.18 | Apache-2.0 | [[Time Series/CoreForecast]] |
+| **DatasetsForecast** | Benchmark dataset loaders (M5, Monash, …) | 1.0.0 | MIT | [[Time Series/DatasetsForecast]] |
 
-\* Versions recorded July 2026 from the paper's Table 1.
+\* Versions from the paper's Table 1; PyPI versions re-verified 2026-12-30.
 
 ### 2.1 Added since the paper
 
@@ -80,7 +105,7 @@ standardises **data and output**, not **estimators**.
 | **ConformalForecast** | Conformal prediction intervals over any of the three engines, or a plain callable. Seven methods, four online/adaptive. **§3** | 0.1.0 | Apache-2.0 |
 | **SynForecast** | Synthetic time-series generation, injection, and augmentation. 32 generators. **§4** | alpha | Apache-2.0 |
 
-\* Verified 2026-10-16 from PyPI. Both post-date the paper's Table 1.
+\* Verified 2026-12-30 from PyPI. Both post-date the paper's Table 1; both are alpha.
 
 Separately: **TimeGPT**, Nixtla's hosted foundation model — 🔗
 [arXiv:2310.03589](https://arxiv.org/abs/2310.03589).
@@ -88,8 +113,8 @@ Separately: **TimeGPT**, Nixtla's hosted foundation model — 🔗
 > ### ⚠️ The ecosystem is nine, not seven — and both additions are pre-1.0
 >
 > The docs index (`/llms.txt`) lists **nine** libraries; the paper's Table 1 has seven. The two
-> newcomers are **both alpha**, and `ConformalForecast` is two days old (released 2026-10-14,
-> 6 stars, 0 forks).
+> newcomers are **both alpha** (`ConformalForecast` released 2026-10-14; check GitHub/PyPI
+> for current adoption).
 >
 > This matters for how much weight the ecosystem carries. The seven paper components have years
 > of production use behind them. These two do not. The shared data contract underneath is the
@@ -411,8 +436,9 @@ The ecosystem is embedded in a lot of other people's code:
   Nixtla's offering that is not permissively licensed.
 - **Sparse citation practice.** `MLForecast` had no independently indexed software record on
   the snapshot date despite appearing in applied studies.
-- **`ConformalForecast` is alpha and two days old.** APIs unstable until v0.2.0 with no
-  deprecation cycle. 6 stars, zero forks. Treat as a serious prototype, not infrastructure.
+- **`ConformalForecast` is alpha.** Released 2026-10-14; APIs unstable until v0.2.0 with no
+  deprecation cycle. Treat as a serious prototype, not infrastructure — check GitHub/PyPI for
+  current adoption before relying on it.
 - **The ecosystem is growing faster than its shared contracts are specified.** Two libraries in,
   neither in the paper, and `ConformalForecast` in particular *duplicates* conformal
   functionality the three engines already expose independently. The "manual cross-repo
@@ -458,7 +484,120 @@ evaluate(pd.concat([cv_sf, cv_mf, cv_nf]), metrics=[mase, rmse], groupby=["uniqu
 
 ---
 
-## 11. Try it
+## 11. Example usage — component by component
+
+Each example below is a minimal, self-contained run; the combined cross-library version is
+§10. Full API signatures, gotchas and experiment code belong in the per-library notes linked
+from §2 — those are gateway targets, to be written as you work with each library.
+
+### StatsForecast — local statistical models
+
+```python
+from statsforecast import StatsForecast
+from statsforecast.models import AutoETS, SeasonalNaive
+
+sf = StatsForecast(
+    models=[AutoETS(season_length=168), SeasonalNaive(season_length=168)],
+    freq="h",
+)
+fcst = sf.forecast(df=df, h=168)
+# -> unique_id, ds, AutoETS, SeasonalNaive  — the same keyed frame every engine emits
+```
+→ detail: [[Time Series/StatsForecast]]
+
+### MLForecast — any regressor as a forecaster
+
+```python
+from lightgbm import LGBMRegressor
+from mlforecast import MLForecast
+
+mf = MLForecast(
+    models=[LGBMRegressor()],
+    freq="h",
+    lags=[24, 168],
+    date_features=["hour", "dayofweek"],
+)
+fcst = mf.forecast(df=df, h=168)
+# Recursive multi-step is the default; use `recursive=False` for direct.
+```
+→ detail: [[Time Series/MLForecast]]
+
+### NeuralForecast — global neural architectures
+
+```python
+from neuralforecast import NeuralForecast
+from neuralforecast.models import NHITS
+
+nf = NeuralForecast(
+    models=[NHITS(h=168, input_size=336, max_steps=1000)],
+    freq="h",
+)
+nf.fit(df=df)
+fcst = nf.predict()
+```
+→ detail: [[Time Series/NeuralForecast]]
+
+### HierarchicalForecast — reconciliation
+
+```python
+from hierarchicalforecast import HierarchicalForecast
+from hierarchicalforecast.methods import BottomUp, MinT
+
+hf = HierarchicalForecast(reconciliators=[BottomUp(), MinT(covariance="sampling")])
+rec = hf.reconcile(Y_hat_df=fcst, tags=tags)
+# Post-processing over any engine's forecast frame; use the sparse path for large S×S.
+```
+→ detail: [[Time Series/HierarchicalForecast]]
+
+### UtilsForecast — evaluation, gap-filling, plotting
+
+```python
+from utilsforecast.evaluation import evaluate
+from utilsforecast.losses import mase, rmse
+from utilsforecast.preprocessing import fill_gaps
+
+df_clean = fill_gaps(df, freq="h")
+eval_df = evaluate(df_clean, metrics=[mase, rmse], groupby=["unique_id"])
+```
+→ detail: [[Time Series/UtilsForecast]]
+
+### CoreForecast — compiled grouped operations
+
+CoreForecast is the compiled backend the three engines build on; you normally reach it
+indirectly through them. Its surface is small and version-dependent:
+
+```python
+import coreforecast as cf
+# cf exposes grouped reductions (grouped_mean, grouped_quantile, …);
+# check `coreforecast.__all__` for the exact names in your version.
+```
+→ detail: [[Time Series/CoreForecast]]
+
+### DatasetsForecast — benchmark loaders
+
+```python
+from datasetsforecast.m5 import M5
+
+df, *_ = M5.load(directory="data", group="FOODS")  # unique_id, ds, y
+# Monash and the other benchmarks load the same way
+```
+→ detail: [[Time Series/DatasetsForecast]]
+
+### ConformalForecast — covered in §3
+
+`SplitConformal`, `ConformalizedQuantileRegression`, `WeightedSplit`, the four online
+methods (`AdaptiveConformalInference`, `AggregatedAdaptiveConformalInference`,
+`NonexchangeableConformalPrediction`, `SequentialPredictiveConformalInference`) and the
+four adapters (`StatsForecastAdapter`, `MLForecastAdapter`, `NeuralForecastAdapter`,
+`CallableAdapter`), with both the array and forecaster surfaces.
+
+### SynForecast — covered in §4
+
+`generate_series` for synthetic panels; injection (changepoints, anomalies, missingness,
+exogenous); augmentation (`SynAugment` — fit-and-simulate, TSMixup, moving-block bootstrap,
+DTW barycenters) and composition (`SynSet`).
+
+## 12. Try it
 
 - [ ] Run the M5 example end to end; confirm `evaluate()` joins all three frames on
       `(unique_id, ds, cutoff)`
@@ -515,3 +654,7 @@ evaluate(pd.concat([cv_sf, cv_mf, cv_nf]), metrics=[mase, rmse], groupby=["uniqu
 - [[Practice 01 — Rolling-Origin Harness and Baseline Panel]]
 - [[Practice 04 — Conformal Prediction on Hourly Counts]]
 - [[resources]]
+- [[Time Series/StatsForecast]] · [[Time Series/MLForecast]] · [[Time Series/NeuralForecast]]
+  · [[Time Series/HierarchicalForecast]] · [[Time Series/UtilsForecast]] · [[Time Series/CoreForecast]]
+  · [[Time Series/DatasetsForecast]] · [[Time Series/ConformalForecast]] · [[Time Series/SynForecast]]
+  — per-library usage deep-dives (gateway targets, to be written)
