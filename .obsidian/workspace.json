@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/2026-12-31.md",
+                "file": "journal/2027-01-01.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-31"
+              "title": "2027-01-01"
             }
           },
           {
@@ -293,10 +293,11 @@
   },
   "active": "80270267eeddec14",
   "lastOpenFiles": [
-    "Synthetic_Data_Engineering/Synthetic Language.md",
-    "journal/2026-12-31.md",
-    "Time Series/Experiment/10 Literature Survey.md",
     "API Keys.md",
+    "journal/2027-01-01.md",
+    "journal/2026-12-31.md",
+    "Synthetic_Data_Engineering/Synthetic Language.md",
+    "Time Series/Experiment/10 Literature Survey.md",
     "journal/2026-12-30.md",
     "USERSGUIDE.md",
     "Time Series/Experiment/09 Data-Amount Recommendation.md",
@@ -328,7 +329,6 @@
     "Knowledge_Graph.md",
     "terminal_stuff/Terminal_Mind_Map.md",
     "Editors/Editors_Mind_Map.md",
-    "@Command_Line/Command_Line_Mind_Map.md",
     "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_discrete.png",
     "Synthetic_Data_Engineering/08_Tools_Platforms/numpy_distributions_continuous.png",
     "New_CAD_Project/media-91e1e99e853a801b/media/image9.png",
